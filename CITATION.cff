@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+title: "iAmasters OS"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Aparicio
+    given-names: Angel
+    affiliation: "IA Masters Academy (AASC Associates)"
+    email: "aaparicio@iamastersacademy.com"
+    website: "https://angelaparicio.com"
+    alias: "angelapaia"
+contributors:
+  - family-names: Montero
+    given-names: Fernando
+    affiliation: "Fersora Solutions SL"
+    alias: "fermonterom"
+    role: "Concepto original fs-scaffold (Cafe Camaleonico 18-may-2026), base de la skill vendored arnes integrada en v0.8.0"
+identifiers: []
+repository-code: "https://github.com/iamasters-academy/iamasters-os"
+url: "https://github.com/iamasters-academy/iamasters-os"
+abstract: >-
+  Sistema operativo agéntico para operadores de IA. Combina Sinapsis v4.6.1
+  (engine de memoria persistente) con una capa OS que añade brand context,
+  agent context, skills curadas y multi-cliente. Construido en castellano
+  como repositorio neutro y reutilizable.
+keywords:
+  - claude-code
+  - agentic-os
+  - sinapsis
+  - ai-operator
+  - skills-on-demand
+  - multi-client
+  - brand-voice
+  - castellano
+  - iamasters
+  - iamasters-academy
+license: MIT
+license-url: "https://github.com/iamasters-academy/iamasters-os/blob/main/LICENSE"
+version: "0.10.2"
+date-released: "2026-06-11"
+preferred-citation:
+  type: software
+  authors:
+    - family-names: Aparicio
+      given-names: Angel
+      affiliation: "IA Masters Academy"
+  title: "iAmasters OS"
+  year: "2025-2026"
+  url: "https://github.com/iamasters-academy/iamasters-os"
+  publisher:
+    name: "IA Masters Academy"
+references:
+  - type: software
+    title: "Sinapsis"
+    authors:
+      - family-names: Pitik
+        given-names: Luis
+    repository-code: "https://github.com/Luispitik/sinapsis"
+    notes: "Vendored as engine in vendor/sinapsis/"
+  - type: software
+    title: "arnes"
+    authors:
+      - family-names: Aparicio
+        given-names: Angel
+    repository-code: "https://github.com/iamasters-academy/arnes"
+    version: "0.2.4"
+    license: MIT
+    notes: "Vendored as opt-in skill in vendor/arnes/ since v0.8.0. Adapts the fs-scaffold concept by Fernando Montero (Cafe Camaleonico, 18-may-2026)."
