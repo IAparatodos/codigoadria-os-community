@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/IAparatodos/codigoadria-os/releases"><img src="https://img.shields.io/badge/version-v0.10.2-orange.svg" alt="Version"></a>
+  <a href="https://github.com/IAparatodos/codigoadria-os-community/releases"><img src="https://img.shields.io/badge/version-v0.10.2-orange.svg" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
   <a href="vendor/sinapsis/"><img src="https://img.shields.io/badge/engine-Sinapsis%20v4.6.1-purple.svg" alt="Powered by Sinapsis"></a>
   <a href="https://angelaparicio.com"><img src="https://img.shields.io/badge/maintained%20by-Angel%20Aparicio-ff8c42.svg" alt="Maintained by Angel Aparicio"></a>
@@ -40,7 +40,7 @@ Claude ejecuta el installer por ti (dispara el comando `/instala`), verifica la 
 <summary>Camino manual (terminal) — si lo prefieres</summary>
 
 ```bash
-git clone https://github.com/IAparatodos/codigoadria-os.git ~/iamasters-os
+git clone https://github.com/IAparatodos/codigoadria-os-community.git ~/iamasters-os
 cd ~/iamasters-os
 bash scripts/install.sh
 ```
@@ -125,7 +125,7 @@ Si prefieres lanzar todo desde Claude Code (no recomendado para v0.6 — el scri
 
 ```
 Instala iAmasters OS desde
-https://github.com/IAparatodos/codigoadria-os
+https://github.com/IAparatodos/codigoadria-os-community
 y guíame en el setup
 ```
 
@@ -330,7 +330,7 @@ iAmasters OS es código abierto bajo MIT. Las contribuciones bienvenidas:
 Si usas iAmasters OS en tu trabajo, proyecto o publicación, agradecemos la citación. Ver [`CITATION.cff`](CITATION.cff) para el formato estructurado. Referencia rápida:
 
 > Aparicio, A. (2025-2026). *iAmasters OS* [Software]. IA Masters Academy.
-> https://github.com/IAparatodos/codigoadria-os
+> https://github.com/IAparatodos/codigoadria-os-community
 
 ### Code ownership
 

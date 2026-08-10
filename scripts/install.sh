@@ -2,7 +2,7 @@
 # ============================================================
 #  iAmasters OS — Installer v0.6 (state-machine, reentrant)
 #  Sistema operativo agéntico para operadores de IA
-#  https://github.com/IAparatodos/codigoadria-os
+#  https://github.com/IAparatodos/codigoadria-os-community
 # ============================================================
 #
 # Cambios vs v0.5:

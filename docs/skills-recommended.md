@@ -74,7 +74,7 @@ Es útil si no necesitas skills curadas, multi-cliente ni brand context. iAmaste
 Abre un issue o PR en:
 
 ```text
-https://github.com/IAparatodos/codigoadria-os
+https://github.com/IAparatodos/codigoadria-os-community
 ```
 
 Incluye:
