@@ -234,9 +234,22 @@ Viven en `skills-library/` (cero coste de contexto hasta instalarlas). Instalar:
 
 ### Plugins Anthropic (instalación vía marketplace)
 
-| Skill | Cómo activar |
-|---|---|
-| `docx`, `xlsx`, `pdf`, `pptx` | `/plugin install anthropic-skills` |
+> ⚠️ Verificado el 14-ago-2026: **no existe ningún plugin llamado `anthropic-skills`**, que es lo
+> que decía esta tabla. El marketplace real es `anthropic-agent-skills` (repo `anthropics/skills`)
+> y el plugin, `document-skills`. Son **dos comandos**, porque el marketplace no viene de fábrica.
+> Trae las cuatro skills de golpe por ~1.028 tokens fijos por sesión, y se activan al reiniciar.
+
+```bash
+claude plugin marketplace add anthropics/skills
+claude plugin install document-skills@anthropic-agent-skills
+```
+
+| Skill | Coste siempre | Coste al usarla |
+|---|---|---|
+| `xlsx` | ~330 tok | ~3k |
+| `docx` | ~290 tok | ~2,4k |
+| `pptx` | ~260 tok | ~7,9k |
+| `pdf` | ~160 tok | ~3k |
 
 ### Slash commands
 

@@ -41,14 +41,27 @@ strategy-investigacion-profunda:strategy-web-research
 
 QUIET=false
 
+# Una skill es una carpeta CON un SKILL.md dentro — no una carpeta a cierta profundidad.
+# Buscar por profundidad deja fuera las skills que viven en la raíz de skills/ y, a cambio,
+# cuenta sus subcarpetas (assets/, references/, scripts/) como si fueran skills.
+skill_dirs() {
+    # $1 = directorio raíz donde buscar; echoes una ruta de skill por línea
+    find "$1" -maxdepth 3 -name SKILL.md ! -path "*_archived*" 2>/dev/null \
+        | sed 's|/SKILL\.md$||' | sort
+}
+
 lib_path() {
     # $1 = nombre de skill; echoes ruta en biblioteca (vacío si no existe)
-    find "$LIB_DIR" -mindepth 2 -maxdepth 2 -type d -name "$1" 2>/dev/null | head -1
+    skill_dirs "$LIB_DIR" | while IFS= read -r d; do
+        [ "$(basename "$d")" = "$1" ] && { printf '%s\n' "$d"; break; }
+    done | head -1
 }
 
 inst_path() {
     # $1 = nombre de skill; echoes ruta instalada (vacío si no)
-    find "$INST_DIR" -mindepth 2 -maxdepth 2 -type d -name "$1" ! -path "*_archived*" 2>/dev/null | head -1
+    skill_dirs "$INST_DIR" | while IFS= read -r d; do
+        [ "$(basename "$d")" = "$1" ] && { printf '%s\n' "$d"; break; }
+    done | head -1
 }
 
 skill_desc() {
@@ -130,29 +143,30 @@ do_sync() {
     # Las personalizaciones viven en SKILL.local.md → se preservan.
     local refreshed=0
     local dir name src local_md
-    for dir in "$INST_DIR"/*/*/; do
-        [ -d "$dir" ] || continue
-        case "$dir" in *_archived*) continue ;; esac
+    while IFS= read -r dir; do
+        [ -n "$dir" ] || continue
         name="$(basename "$dir")"
         src="$(lib_path "$name")"
         [ -z "$src" ] && continue  # core: la actualiza git, no nosotros
 
-        if ! diff -rq "$src" "${dir%/}" --exclude=SKILL.local.md >/dev/null 2>&1; then
+        if ! diff -rq "$src" "$dir" --exclude=SKILL.local.md >/dev/null 2>&1; then
             local_md=""
-            if [ -f "${dir%/}/SKILL.local.md" ]; then
+            if [ -f "$dir/SKILL.local.md" ]; then
                 local_md="$(mktemp)"
-                cp "${dir%/}/SKILL.local.md" "$local_md"
+                cp "$dir/SKILL.local.md" "$local_md"
             fi
-            rm -rf "${dir%/}"
-            cp -R "$src" "${dir%/}"
+            rm -rf "$dir"
+            cp -R "$src" "$dir"
             if [ -n "$local_md" ]; then
-                cp "$local_md" "${dir%/}/SKILL.local.md"
+                cp "$local_md" "$dir/SKILL.local.md"
                 rm -f "$local_md"
             fi
             refreshed=$((refreshed+1))
             say "${GREEN}  ✓ $name refrescada desde la biblioteca${NC}"
         fi
-    done
+    done <<EOF
+$(skill_dirs "$INST_DIR")
+EOF
     if [ "$refreshed" -eq 0 ]; then
         say "${GREEN}  ✓ Skills instaladas al día con la biblioteca${NC}"
     else
@@ -167,27 +181,30 @@ do_list() {
 
     printf "%b\n" ""
     printf "%b\n" "${BOLD}INSTALADAS${NC} ${DIM}(cargadas en Claude Code)${NC}"
-    for dir in "$INST_DIR"/*/*/; do
-        [ -d "$dir" ] || continue
-        case "$dir" in *_archived*) continue ;; esac
+    while IFS= read -r dir; do
+        [ -n "$dir" ] || continue
         name="$(basename "$dir")"
         if [ -n "$(lib_path "$name")" ]; then
-            printf "%b\n" "  ${GREEN}✓${NC} ${BOLD}$name${NC} ${DIM}— $(skill_desc "${dir%/}")${NC}"
+            printf "%b\n" "  ${GREEN}✓${NC} ${BOLD}$name${NC} ${DIM}— $(skill_desc "$dir")${NC}"
         else
-            printf "%b\n" "  ${GREEN}✓${NC} $name ${DIM}(core) — $(skill_desc "${dir%/}")${NC}"
+            printf "%b\n" "  ${GREEN}✓${NC} $name ${DIM}(core) — $(skill_desc "$dir")${NC}"
         fi
         count_inst=$((count_inst+1))
-    done
+    done <<EOF
+$(skill_dirs "$INST_DIR")
+EOF
 
     printf "%b\n" ""
     printf "%b\n" "${BOLD}DISPONIBLES${NC} ${DIM}(en la biblioteca, sin coste hasta que las instalas)${NC}"
-    for dir in "$LIB_DIR"/*/*/; do
-        [ -d "$dir" ] || continue
+    while IFS= read -r dir; do
+        [ -n "$dir" ] || continue
         name="$(basename "$dir")"
         [ -n "$(inst_path "$name")" ] && continue
-        printf "%b\n" "  ○ ${BOLD}$name${NC} ${DIM}— $(skill_desc "${dir%/}")${NC}"
+        printf "%b\n" "  ○ ${BOLD}$name${NC} ${DIM}— $(skill_desc "$dir")${NC}"
         count_avail=$((count_avail+1))
-    done
+    done <<EOF
+$(skill_dirs "$LIB_DIR")
+EOF
 
     printf "%b\n" ""
     printf "%b\n" "  $count_inst instaladas · $count_avail disponibles"
