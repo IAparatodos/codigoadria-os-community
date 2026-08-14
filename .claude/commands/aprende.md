@@ -53,13 +53,13 @@ Al cerrar el día, marcar en `learn-progress.json` y proponer:
 
 Una **skill** es una carpeta `.claude/skills/<categoria>/<nombre>/` con un `SKILL.md` que tiene un `description:`. Claude lee TODOS los `description:` al iniciar la sesión y, según lo que tú escribas, activa automáticamente la skill que encaja. Tú no la llamas — ella te encuentra.
 
-**Ejemplo real**: en este repo tienes `marketing-copywriting`. Si escribes *"escríbeme un email frío para un CTO de fintech"*, Claude activa esa skill solo. No necesitas decir "usa la skill de copywriting".
+**Ejemplo real**: tienes instalada `marketing-brand-voice`. Si escribes *"quiero definir cómo escribo, que mis textos suenen a mí"*, Claude activa esa skill solo. No necesitas decir "usa la skill de brand voice".
 
 ### Demo en vivo
 
 Claude muestra:
-1. Lista de todas las skills actuales por categoría (lee `.claude/skills/`)
-2. Para una skill (ej. `marketing-copywriting`), abre su SKILL.md y enseña el `description:` que Claude usa para decidir cuándo activarla
+1. Lista de todas las skills actuales por categoría — **leyéndola en vivo** con `bash scripts/skills.sh list`, que marca cuáles están instaladas y cuáles esperan en la biblioteca
+2. Para una skill instalada (ej. `marketing-brand-voice`), abre su SKILL.md y enseña el `description:` que Claude usa para decidir cuándo activarla
 3. Hace una demo: genera 3 versiones de post LinkedIn sobre un tema cualquiera, **señalando en qué momento se activó la skill y por qué**
 
 ### Tu turno
@@ -84,18 +84,26 @@ Pide al alumno: *"Pídeme algo concreto. Yo te diré qué skill activé y por qu
 
 Todas las skills `marketing-*` leen estos archivos antes de generar. Sin esto, el output es genérico.
 
+**Los tres archivos empiezan vacíos: los escribes tú, con ayuda de Claude.** Vienen en blanco
+a propósito — son lo único que el OS no puede traer hecho de fábrica, porque son tu negocio.
+
 ### Demo en vivo
 
 Claude:
-1. Abre `brand-context/voice/voice-profile.md` (si existe — si no, sugiere generarlo)
+1. Comprueba cuáles de los tres existen ya en `brand-context/` y cuáles están vacíos
 2. Genera un post LinkedIn primero **sin** voice profile, luego **con** voice profile
 3. El alumno ve la diferencia lado a lado
 
 ### Tu turno
 
-Si el alumno aún no tiene voice profile:
-- Lanzar la skill `marketing-brand-voice` para generar el suyo (15-20 min)
-- O, si tiene prisa: rellenar manualmente un mini-template con 5 frases típicas suyas
+Elige la pieza que te falte y créala hoy — una, no las tres (cada una lleva su rato):
+
+- **Voz** → skill `marketing-brand-voice` (15-20 min). Es la que más se nota en el output.
+- **Cliente ideal** → skill `marketing-icp`, y te deja escrito `brand-context/icp/icp.md`.
+- **Posicionamiento** → skill `marketing-positioning`.
+
+Las tres están instaladas de serie. Si tienes prisa, empieza por la voz y deja las otras dos
+para esta semana.
 
 ### Cierre día 2
 
@@ -137,7 +145,17 @@ Si no tiene clientes:
 
 ### Concepto
 
-iAmasters OS viene con **27 skills core** preinstaladas, pero el ecosistema Claude tiene cientos más. Hay tres formas de añadir cosas:
+El OS viene con un juego de **skills core** preinstaladas y unas cuantas más esperando en la
+biblioteca (`skills-library/`), que no gastan contexto hasta que las instalas.
+
+> **Claude: no escribas aquí un número de memoria.** Cuéntalos en vivo antes de explicar este
+> día — `bash scripts/skills.sh list` — y dile al alumno las cifras reales de SU instalación.
+> El número cambia con cada versión del OS y con lo que cada uno instale.
+
+Y además, el ecosistema Claude tiene cientos más. Hay cuatro formas de añadir cosas:
+
+0. **La biblioteca del propio OS** — `bash scripts/skills.sh add <nombre>`. Es lo primero que
+   deberías mirar: ya están escritas y probadas, y quitarlas es igual de fácil (`remove`).
 
 1. **Plugins oficiales de Anthropic** (docx, xlsx, pdf, pptx, etc.) — se instalan vía marketplace, NO se copian al repo (su licencia es source-available).
 2. **Skills de terceros con MIT/Apache** — `/install-skill <github-url>` las vendorea aquí.
@@ -168,14 +186,32 @@ Pide al alumno que instale al menos:
 
 Hoy juntas todo lo aprendido. Caso real: tuviste una reunión con un cliente nuevo, tienes la transcripción, y necesitas entregar una propuesta esa misma tarde.
 
+**Paso 0 — instalar lo que falta (2 min).** Las cuatro skills de este flujo viven en la
+biblioteca, no vienen instaladas. Es a propósito: cada skill instalada consume contexto en
+todas tus sesiones, así que el OS trae de serie solo lo que usa todo el mundo. Instálalas:
+
+```bash
+bash scripts/skills.sh add marketing-content-repurposing
+bash scripts/skills.sh add strategy-web-research
+bash scripts/skills.sh add marketing-email-sequence
+bash scripts/skills.sh add tool-visual-explainer
+```
+
+Compruébalo con `bash scripts/skills.sh list`: deben salir como instaladas. Esto es el día 4
+en acción — acabas de hacer crecer tu OS. Si al terminar el tour no las usas, se quitan con
+`bash scripts/skills.sh remove <nombre>`.
+
 Flujo:
-1. **Notas de reunión** → skill `marketing-content-repurposing` o equivalente lee transcript y extrae acuerdos, pendientes y dolores del cliente
+1. **Notas de reunión** → skill `marketing-content-repurposing` lee la transcripción y extrae acuerdos, pendientes y dolores del cliente
 2. **Investigación del cliente** → `strategy-web-research` enriquece con datos públicos (web, LinkedIn, BORME si España…)
 3. **Propuesta** → composición con brand context + voice profile + ICP del cliente
 4. **Email follow-up** → `marketing-email-sequence` redacta el envío inicial
 5. **Visualización compartible** → `tool-visual-explainer` genera el HTML que puedes enviar por WhatsApp
 
 ### Demo en vivo
+
+Antes de nada, Claude verifica que las cuatro skills del paso 0 están instaladas. Si falta
+alguna, la instala y lo dice — nunca improvisa el paso saltándose la skill.
 
 Claude ejecuta el flujo con un caso ficticio (transcripción de reunión sintética, cliente B2B) y genera los 5 artefactos.
 
