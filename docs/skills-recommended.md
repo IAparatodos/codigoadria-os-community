@@ -52,12 +52,24 @@ No instales skills porque sí. Añade una cuando resuelva una tarea recurrente y
 
 ## Skills oficiales de archivos
 
+Las cuatro vienen en **un solo plugin de Anthropic**, `document-skills`. No se instalan por
+separado ni se copian a este repo. Son dos comandos, porque el marketplace no viene configurado:
+
+```bash
+claude plugin marketplace add anthropics/skills
+claude plugin install document-skills@anthropic-agent-skills
+```
+
+⚠️ Hasta el 14-ago-2026 aquí ponía `/plugin install anthropic-skills`. **Ese plugin no existe**:
+el marketplace se llama `anthropic-agent-skills` y el plugin, `document-skills`. Coste conjunto:
+~1.028 tokens fijos por sesión. Se activan al reiniciar Claude Code.
+
 | Skill | Qué hace | Cuándo usarla | Cómo instalarla |
 |---|---|---|---|
-| `anthropic-skills:docx` | Crear, leer y editar documentos Word. | Cuando clientes envían `.docx`. | `/plugin install anthropic-skills` |
-| `anthropic-skills:xlsx` | Manipular hojas de cálculo. | Cuando trabajas con Excel, CSV o TSV. | `/plugin install anthropic-skills` |
-| `anthropic-skills:pptx` | Crear y editar presentaciones. | Cuando necesitas decks o PPTX. | `/plugin install anthropic-skills` |
-| `anthropic-skills:pdf` | Leer, dividir, combinar o marcar PDFs. | Cuando el input o entregable está en PDF. | `/plugin install anthropic-skills` |
+| `docx` | Crear, leer y editar documentos Word. | Cuando clientes envían `.docx`. | `document-skills` (ver nota) |
+| `xlsx` | Manipular hojas de cálculo. | Cuando trabajas con Excel, CSV o TSV. | `document-skills` (ver nota) |
+| `pptx` | Crear y editar presentaciones. | Cuando necesitas decks o PPTX. | `document-skills` (ver nota) |
+| `pdf` | Leer, dividir, combinar o marcar PDFs. | Cuando el input o entregable está en PDF. | `document-skills` (ver nota) |
 
 ## Alternativa lean
 

@@ -204,7 +204,14 @@ _meta/_optional/                  Activables con `/install-skill <nombre>`
                                     no técnicos. Concepto fs-scaffold (Fernando Montero)
 ```
 
-> 📦 **Skills oficiales Anthropic (`docx`, `xlsx`, `pdf`, `pptx`)**: NO se vendorean en este repo porque su licencia es "source-available" (no permite redistribución). Se instalan vía marketplace oficial dentro de Claude Code (`/plugin install anthropic-skills`). El comando `/aprende` día 4 te guía paso a paso.
+> 📦 **Skills oficiales Anthropic (`docx`, `xlsx`, `pdf`, `pptx`)**: NO se vendorean en este repo porque su licencia es "source-available" (no permite redistribución). Vienen todas en un plugin, `document-skills`, y se instalan con **dos comandos** (el marketplace no viene configurado de fábrica):
+>
+> ```bash
+> claude plugin marketplace add anthropics/skills
+> claude plugin install document-skills@anthropic-agent-skills
+> ```
+>
+> Cuestan ~1.028 tokens fijos por sesión y se activan al reiniciar Claude Code. El comando `/aprende` día 4 te guía paso a paso.
 
 ¿Quieres más? Ver [`docs/skills-recommended.md`](docs/skills-recommended.md) — catálogo de Capa 2 instalable on-demand con `/install-skill`.
 

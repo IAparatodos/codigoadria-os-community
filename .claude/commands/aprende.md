@@ -164,7 +164,16 @@ Y además, el ecosistema Claude tiene cientos más. Hay cuatro formas de añadir
 ### Demo en vivo
 
 Claude:
-1. **Plugins Anthropic**: enseña cómo ejecutar `/plugin install anthropic-skills` desde Claude Code para añadir `docx`, `xlsx`, `pdf`, `pptx`. Resultado: el alumno puede pedir *"léeme este PDF"* y funciona.
+1. **Plugins Anthropic**: las cuatro skills de Office (`docx`, `xlsx`, `pdf`, `pptx`) vienen en un
+   solo plugin. Son dos comandos, no uno — el marketplace no viene configurado de fábrica:
+
+   ```bash
+   claude plugin marketplace add anthropics/skills
+   claude plugin install document-skills@anthropic-agent-skills
+   ```
+
+   Cuestan ~1.028 tokens fijos por sesión y se activan al reiniciar Claude Code. Resultado: el
+   alumno puede pasarle un PDF o un Excel y funciona.
 2. **Skill de terceros**: ejemplo con `/install-skill https://github.com/<owner>/<skill>` desde `docs/skills-recommended.md`.
 3. **MCP**: ejemplo con `/install-mcp n8n-mcp` para activar la skill `automation-n8n-builder` que ya tienes en el repo.
 

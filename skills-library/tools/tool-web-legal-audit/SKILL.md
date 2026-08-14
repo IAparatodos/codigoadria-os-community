@@ -121,7 +121,7 @@ Añádelo al archivo de referencia correspondiente con la fecha y la fuente. La 
 
 ## Uso de otras skills
 
-- `anthropic-skills:docx` o `scripts/generate-docx.mjs` → informe para abogados
+- `docx` (plugin `document-skills`) o `scripts/generate-docx.mjs` → informe para abogados
 - `whatsapp` → enviar el informe al usuario cuando termine
 - `tool-web-security-audit` → **NO usar en lugar de esta skill**; complementaria si el usuario pide análisis técnico de vulnerabilidades (OWASP, CVE)
 
