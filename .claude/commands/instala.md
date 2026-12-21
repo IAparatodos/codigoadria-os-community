@@ -1,5 +1,5 @@
 ---
-description: Instala iAmasters OS de principio a fin sin que el usuario toque la terminal. Punto de entrada en lenguaje natural — se dispara con "instala esto", "instálamelo", "install this", "monta el OS", "set this up" o "/instala". Detecta el SO, ejecuta el installer técnico (Sinapsis + capa OS), verifica y sigue con el onboarding. Mac y Windows (Git Bash).
+description: Instala Código AdrIA OS de principio a fin sin que el usuario toque la terminal. Punto de entrada en lenguaje natural — se dispara con "instala esto", "instálamelo", "install this", "monta el OS", "set this up" o "/instala". Detecta el SO, ejecuta el installer técnico (Sinapsis + capa OS), verifica y sigue con el onboarding. Mac y Windows (Git Bash).
 ---
 
 # /instala
@@ -11,13 +11,13 @@ El camino de instalación **más simple**: el usuario dice "instala esto" y tú 
 Además de `/instala`, dispara este flujo cuando el usuario diga (castellano o inglés):
 - "instala esto" · "instálamelo" · "instala el OS" · "monta el sistema" · "configúrame esto"
 - "install this" · "set this up" · "install the OS"
-- Pegue la URL del repo `iamasters-academy/iamasters-os` pidiendo instalarlo
+- Pegue la URL del repo `IAparatodos/codigoadria-os-community` pidiendo instalarlo
 
 ## Process
 
 ### Paso 0 · Confirmar (una línea)
 
-> "Te instalo iAmasters OS ahora mismo (Sinapsis + capa OS, ~30s) y luego seguimos con tu setup. ¿Le doy?"
+> "Te instalo Código AdrIA OS ahora mismo (Sinapsis + capa OS, ~30s) y luego seguimos con tu setup. ¿Le doy?"
 
 Espera un "sí/vamos/ok". Si el usuario ya dijo "instala esto", eso ES el OK — no vuelvas a preguntar, arranca.
 
@@ -51,7 +51,7 @@ Con las fases técnicas en `done`, continúa el flujo conversacional:
 
 ### Paso 4 · Cierre
 
-> "Listo. iAmasters OS instalado y validado ✅. Los hooks de Sinapsis se activan al reiniciar Claude Code. ¿Seguimos con tu onboarding ahora o lo dejamos para luego?"
+> "Listo. Código AdrIA OS instalado y validado ✅. Los hooks de Sinapsis se activan al reiniciar Claude Code. ¿Seguimos con tu onboarding ahora o lo dejamos para luego?"
 
 ## Lo que NO haces
 

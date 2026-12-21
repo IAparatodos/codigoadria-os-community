@@ -1,6 +1,6 @@
 # Memory index
 
-Indice local-first para recall de iAmasters OS.
+Indice local-first para recall de Código AdrIA OS.
 
 - Base default: SQLite + FTS5 en `context/.memory-index/memory.db`.
 - Sin servicios externos, cuentas, credenciales de BD ni descargas de modelos.

@@ -1,10 +1,10 @@
 ---
-description: Orquestador de instalación iAmasters OS. Lee el state machine y continúa desde la fase pendiente. Reentrante — se puede ejecutar todas las veces que haga falta sin riesgo. Aceptas argumentos `--resume` (default) y `--force-reinstall` (requiere confirmación explícita del usuario).
+description: Orquestador de instalación Código AdrIA OS. Lee el state machine y continúa desde la fase pendiente. Reentrante — se puede ejecutar todas las veces que haga falta sin riesgo. Aceptas argumentos `--resume` (default) y `--force-reinstall` (requiere confirmación explícita del usuario).
 ---
 
 # /install
 
-Coordinas la instalación por fases de iAmasters OS. La fuente de verdad es `~/.claude/skills/_install-state.json` — TÚ no decides qué hay que hacer, el state machine sí.
+Coordinas la instalación por fases de Código AdrIA OS. La fuente de verdad es `~/.claude/skills/_install-state.json` — TÚ no decides qué hay que hacer, el state machine sí.
 
 ## Process
 
@@ -31,7 +31,7 @@ Del state file, identifica:
 
 #### Caso A: todo `done`
 Mensaje:
-> "iAmasters OS ya está completamente instalado. Si quieres reinstalar desde cero, di `/install --force-reinstall` (te avisaré antes de hacer nada destructivo)."
+> "Código AdrIA OS ya está completamente instalado. Si quieres reinstalar desde cero, di `/install --force-reinstall` (te avisaré antes de hacer nada destructivo)."
 
 Sugiere ejecutar `/start-here` para arrancar el flujo normal de trabajo.
 
@@ -52,11 +52,11 @@ En Windows corre igual vía Git Bash. Solo si `bash` no está disponible para Cl
 Esto es onboarding conversacional. Tú lo ejecutas directamente.
 
 1. Lee `phases.context-files.filesCreated` del state para saber qué ya está hecho.
-2. Invoca la skill `meta-onboarding-wizard` (lee `.claude/skills/_meta/meta-onboarding-wizard/SKILL.md` y sigue su Process al pie de la letra).
+2. Invoca la skill `meta-onboarding-wizard` (lee `.claude/skills/meta-onboarding-wizard/SKILL.md` y sigue su Process al pie de la letra).
 3. La skill se encargará de retomar desde la sub-fase correcta, commitear cada archivo y actualizar el state.
 
 #### Caso D: fase `welcome-completed` pendiente
-Invoca `welcome-quick-win` (skill en `.claude/skills/_meta/welcome-quick-win/SKILL.md`). Esa skill genera el primer entregable y marca la fase como `done`.
+Invoca `welcome-quick-win` (skill en `.claude/skills/welcome-quick-win/SKILL.md`). Esa skill genera el primer entregable y marca la fase como `done`.
 
 #### Caso E: solo queda `deep-dive-completed` pendiente (deferrable)
 Mensaje:

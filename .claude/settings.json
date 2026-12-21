@@ -1,5 +1,5 @@
 {
-  "_comment": "iAmasters OS — settings.json del proyecto. Permisos seguros + hooks locales del OS. Los hooks de Sinapsis viven en ~/.claude/settings.json (global), instalados por bash scripts/install.sh.",
+  "_comment": "Código AdrIA OS — settings.json del proyecto. Permisos seguros + hooks locales del OS. Los hooks de Sinapsis viven en ~/.claude/settings.json (global), instalados por bash scripts/install.sh.",
   "permissions": {
     "allow": [
       "Read(**)",
@@ -21,8 +21,6 @@
       "Bash(bash scripts/*)",
       "Bash(ls *)",
       "Bash(pwd)",
-      "Bash(cat *)",
-      "Bash(grep *)",
       "Bash(find *)",
       "Bash(mkdir *)",
       "Bash(cp *)",
@@ -36,11 +34,19 @@
       "Read(.env)",
       "Read(**/.env)",
       "Read(**/credentials*)",
-      "Read(**/secrets*)"
+      "Read(**/secrets*)",
+      "Bash(cat *.env*)",
+      "Bash(cat *credential*)",
+      "Bash(cat *secret*)",
+      "Bash(head *.env*)",
+      "Bash(tail *.env*)",
+      "Bash(less *.env*)",
+      "Bash(more *.env*)",
+      "Bash(strings *.env*)",
+      "Bash(grep * .env*)"
     ]
   },
   "hooks": {
-    "_comment": "Hooks locales del OS — los hooks Sinapsis (observe, instinct-activator, etc.) están en ~/.claude/settings.json. Estos son específicos del repo.",
     "SessionStart": [
       {
         "hooks": [
@@ -67,5 +73,6 @@
         ]
       }
     ]
-  }
+  },
+  "_comment_permisos": "Read(.env) está denegado, pero 'Bash(cat *)' o 'Bash(grep *)' en allow permitirían leerlo igual. Por eso no están en allow (piden confirmación) y las lecturas de .env, credenciales y secretos por terminal se deniegan."
 }

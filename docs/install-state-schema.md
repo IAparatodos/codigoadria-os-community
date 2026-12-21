@@ -1,6 +1,6 @@
 # `_install-state.json` — schema y contrato
 
-> State machine persistente que garantiza que iAmasters OS se instala completo, por fases, sin "instalaciones fantasma".
+> State machine persistente que garantiza que Código AdrIA OS se instala completo, por fases, sin "instalaciones fantasma".
 >
 > Vive en `~/.claude/skills/_install-state.json`. Lo escriben varios componentes, lo leen otros tantos. Este documento es el contrato.
 
@@ -102,7 +102,7 @@ Si falla alguno, la fase queda `failed` con detalle en `errors[]`. El hook `Sess
 - Lee el state
 - Si alguna fase `required: true` no está en `done`, inyecta `additionalContext` al modelo:
   ```
-  [INSTALL GATE] iAmasters OS installation incomplete: <N>/5 required phases done.
+  [INSTALL GATE] Código AdrIA OS installation incomplete: <N>/5 required phases done.
   Current phase: <currentPhase> (<status>).
   Before responding to the user, you MUST run /install --resume.
   Do not engage with other requests until installation is complete.
@@ -117,7 +117,7 @@ Si falla alguno, la fase queda `failed` con detalle en `errors[]`. El hook `Sess
 **Comando `/install-status`**:
 - Lee state y muestra dashboard:
   ```
-  📦 iAmasters OS · Installation status
+  📦 Código AdrIA OS · Installation status
 
   ✅ prereqs · done · 2026-05-15 10:00
   ✅ sinapsis-engine · done · checksum sha256:abc...
@@ -145,9 +145,9 @@ Si falla alguno, la fase queda `failed` con detalle en `errors[]`. El hook `Sess
   - `install.sh` pregunta: ¿reinstalar? (`--force-reinstall` flag o prompt interactivo)
   - Si sí: hace backup del state actual a `_install-state.<timestamp>.json` y arranca fresco
 
-**Usuario abre Claude Code en un repo iamasters-os distinto del que instaló**:
+**Usuario abre Claude Code en un repo de Código AdrIA OS distinto del que instaló**:
 - El state tiene `repoPath`. Si no coincide con el actual:
-  - El hook muestra: "Has cambiado de repo iAmasters OS. El anterior estaba en X. ¿Es intencionado? (`/install` para reconfigurar)"
+  - El hook muestra: "Has cambiado de repo Código AdrIA OS. El anterior estaba en X. ¿Es intencionado? (`/install` para reconfigurar)"
 
 **Compresión de contexto a mitad de wizard**:
 - El state tiene el detalle del progreso parcial. La nueva sesión:
@@ -169,7 +169,7 @@ Si falla alguno, la fase queda `failed` con detalle en `errors[]`. El hook `Sess
 {
   "version": "0.6.0",
   "schemaVersion": 1,
-  "repoPath": "/home/user/iamasters-os",
+  "repoPath": "/home/user/codigoadria-os-community",
   "startedAt": "2026-05-15T10:00:00Z",
   "lastUpdatedAt": "2026-05-15T10:08:42Z",
   "currentPhase": "context-files",

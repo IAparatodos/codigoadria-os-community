@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-#  iAmasters OS — backup.sh
+#  Código AdrIA OS — backup.sh
 #  Copia de seguridad de TODO lo irreemplazable del operador:
 #  - Datos del repo que NUNCA van a git (context/, brand-context/,
 #    projects/, clients/, loops/, .env, skills propias)
@@ -142,7 +142,7 @@ DEST="$DEST_ROOT/$STAMP"
 
 echo ""
 echo -e "${PURPLE}${BOLD}============================================================${NC}"
-echo -e "${PURPLE}${BOLD}  iAmasters OS — Backup${NC}"
+echo -e "${PURPLE}${BOLD}  Código AdrIA OS — Backup${NC}"
 echo -e "${PURPLE}${BOLD}============================================================${NC}"
 echo ""
 echo -e "  Destino: ${CYAN}$DEST${NC}"

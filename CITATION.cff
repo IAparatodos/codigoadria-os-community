@@ -1,3 +1,4 @@
+# Cita del sistema base. Código AdrIA OS (edición comunidad) es una distribución suya: ver NOTICE.
 cff-version: 1.2.0
 title: "iAmasters OS"
 message: "If you use this software, please cite it as below."
@@ -36,8 +37,8 @@ keywords:
   - iamasters-academy
 license: MIT
 license-url: "https://github.com/iamasters-academy/iamasters-os/blob/main/LICENSE"
-version: "0.10.2"
-date-released: "2026-06-11"
+version: "0.11.2"
+date-released: "2026-08-19"
 preferred-citation:
   type: software
   authors:

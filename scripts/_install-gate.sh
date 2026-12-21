@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-#  iAmasters OS — Install Gate (SessionStart hook)
+#  Código AdrIA OS — Install Gate (SessionStart hook)
 #  Bloquea respuestas del agente si la instalación está incompleta.
 #
 #  Output: JSON con additionalContext en stdout (formato Claude Code hooks).
@@ -35,11 +35,11 @@ fi
 
 # Caso 1: state file NO existe → OS no instalado en absoluto
 if [ ! -f "$STATE_FILE" ]; then
-    # Solo inyectamos el aviso si estamos dentro de un repo iamasters-os
+    # Solo inyectamos el aviso si estamos dentro del repo de Código AdrIA OS
     # (detectado por presencia de vendor/sinapsis/ + CLAUDE.md con mención)
-    if [ -d "$PWD/vendor/sinapsis" ] && [ -f "$PWD/CLAUDE.md" ] && grep -q "iAmasters OS" "$PWD/CLAUDE.md" 2>/dev/null; then
+    if [ -d "$PWD/vendor/sinapsis" ] && [ -f "$PWD/CLAUDE.md" ] && grep -qE "Código AdrIA OS|iAmasters OS" "$PWD/CLAUDE.md" 2>/dev/null; then
         cat <<'EOF'
-{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"[INSTALL GATE] iAmasters OS detectado en este repo pero NO instalado (no existe ~/.claude/skills/_install-state.json).\n\nAntes de responder al usuario:\n1. Indícale claramente: 'iAmasters OS no está instalado. Necesito que ejecutes en terminal:\\n\\n   bash scripts/install.sh\\n\\nCuando termine, vuelve aquí y lo retomamos.'\n2. NO intentes crear archivos manualmente para simular la instalación.\n3. NO reportes que instalaste nada hasta que el state file exista y todas las fases required estén en 'done'.\n4. Si el usuario insiste en avanzar sin instalar, recuérdale que el sistema no funcionará correctamente."}}
+{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"[INSTALL GATE] Código AdrIA OS detectado en este repo pero NO instalado (no existe ~/.claude/skills/_install-state.json).\n\nAntes de responder al usuario:\n1. Indícale claramente: 'Código AdrIA OS no está instalado. Necesito que ejecutes en terminal:\\n\\n   bash scripts/install.sh\\n\\nCuando termine, vuelve aquí y lo retomamos.'\n2. NO intentes crear archivos manualmente para simular la instalación.\n3. NO reportes que instalaste nada hasta que el state file exista y todas las fases required estén en 'done'.\n4. Si el usuario insiste en avanzar sin instalar, recuérdale que el sistema no funcionará correctamente."}}
 EOF
     fi
     exit 0
@@ -67,7 +67,7 @@ try {
   const inProgress = pending.filter(([k, v]) => v.status === 'in-progress');
   const pendingOnly = pending.filter(([k, v]) => v.status === 'pending');
 
-  let context = '[INSTALL GATE] iAmasters OS installation INCOMPLETE.\n';
+  let context = '[INSTALL GATE] Código AdrIA OS installation INCOMPLETE.\n';
   context += 'Required phases: ' + done + '/' + total + ' done.\n\n';
 
   if (failed.length > 0) {

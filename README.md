@@ -1,355 +1,144 @@
-<p align="center">
-  <img src="assets/logo.png" alt="IA Masters Academy" width="320">
-</p>
+# Código AdrIA OS
 
-<h1 align="center">iAmasters OS</h1>
+> El sistema operativo agéntico de Código AdrIA, en su edición abierta para la comunidad.
 
-<p align="center">
-  <em>El sistema operativo agéntico para operadores de IA.<br>
-  Castellano. Multi-cliente. Con memoria que evoluciona.</em>
-</p>
+Código AdrIA OS convierte una carpeta de tu ordenador en un sitio de trabajo para Claude Code. Ahí quedan escritos quién eres, cómo escribes, qué clientes llevas y qué has decidido, y Claude lo lee al empezar cada sesión. También trae habilidades (skills), que son guías para que repita una tarea con tus criterios.
 
-<p align="center">
-  <a href="https://github.com/IAparatodos/codigoadria-os-community/releases"><img src="https://img.shields.io/badge/version-v0.10.2-orange.svg" alt="Version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <a href="vendor/sinapsis/"><img src="https://img.shields.io/badge/engine-Sinapsis%20v4.6.1-purple.svg" alt="Powered by Sinapsis"></a>
-  <a href="https://angelaparicio.com"><img src="https://img.shields.io/badge/maintained%20by-Angel%20Aparicio-ff8c42.svg" alt="Maintained by Angel Aparicio"></a>
-  <a href="https://www.skool.com/ia-masters-automations"><img src="https://img.shields.io/badge/by-IA%20Masters%20Academy-b794f4.svg" alt="IA Masters Academy"></a>
-</p>
+Es una distribución de [iAmasters OS](https://github.com/iamasters-academy/iamasters-os), creado por **Ángel Aparicio**, con la memoria de [Sinapsis](https://github.com/Luispitik/sinapsis), de **Luis Salgado**. Código AdrIA añade la marca, un curso de cinco días, un manual y la skill `meta-interrogatorio`.
 
 ---
 
-> **📦 Distribución pública de [Código AdrIA](https://www.codigoadria.com)** — este repo es la
-> edición de descarga libre del OS que instalamos a operadores. Puedes montártelo tú mismo
-> siguiendo las instrucciones de abajo (es gratis, licencia MIT), o pedir la
-> [instalación acompañada](https://www.codigoadria.com/codigo-adria-os/) y te lo dejamos
-> funcionando con tu marca, tu contexto y formación incluida.
-> El proyecto original (iAmasters OS) es obra de Angel Aparicio · IA Masters Academy.
-
----
-
-## 🚀 Instalación (v0.6+ — con install gate)
-
-**Camino recomendado — sin terminal.** Clona el repo, abre Claude Code (Claude Desktop) en la carpeta y escribe:
-
-> **instala esto**
-
-Claude ejecuta el installer por ti (dispara el comando `/instala`), verifica la instalación y sigue con tu onboarding. Funciona en **Mac y Windows** (en Windows, Claude Code ya usa Git Bash, que es lo único que necesita el installer).
-
-<details>
-<summary>Camino manual (terminal) — si lo prefieres</summary>
-
-```bash
-git clone https://github.com/IAparatodos/codigoadria-os-community.git ~/iamasters-os
-cd ~/iamasters-os
-bash scripts/install.sh
-```
-
-En **Windows** ejecútalo desde una terminal **Git Bash** (incluida en [Git para Windows](https://git-scm.com/download/win)), no desde cmd/PowerShell.
-</details>
-
-Esto instala las fases técnicas (prereqs + Sinapsis engine) con validación profunda. Cuando termine, el resto se completa dentro de Claude Code:
-
-1. El hook **SessionStart** detecta que faltan fases (onboarding + welcome) y guía al agente.
-2. El agente invoca el comando `/install` que orquesta las 4 fases conversacionales restantes.
-3. El **onboarding wizard** te entrevista por sub-fases con **commits incrementales**: si te interrumpes a mitad, lo guardado queda guardado y `/install --resume` retoma exactamente donde lo dejaste.
-4. Tras el wizard se genera tu primer entregable (`welcome-quick-win`, ~5 min).
-
-Total realista: 15-20 minutos.
-
-**¿Algo falla?** Ejecuta:
-```bash
-bash scripts/install.sh --resume        # continúa desde la última fase exitosa
-bash scripts/install.sh --force-reinstall  # backup del state actual y arranca limpio
-```
-
-Y desde dentro de Claude Code: `/install-status` te muestra el dashboard sin tocar nada.
-
-> 💡 **Por qué este flujo** (v0.6+): la versión anterior reportaba a veces "todo instalado" cuando partes habían fallado silenciosamente. Ahora hay un **state machine persistente** en `~/.claude/skills/_install-state.json` que es la fuente de verdad sobre qué está realmente instalado. Validación profunda, no solo presencia de archivos. Ver [`docs/install-state-schema.md`](docs/install-state-schema.md).
-
-¿No tienes Claude Desktop todavía? [Descárgalo aquí](https://claude.com/download). ¿No sabes qué plan necesitas? Ver [💰 Coste real](#-coste-real) abajo.
-
----
-
-## Qué es
-
-**iAmasters OS** es un repositorio Claude Code que convierte una sesión vanilla en un sistema operativo profesional para operadores de IA. Tres capas:
-
-1. **Sinapsis v4.6.1 (engine)** — memoria persistente, instintos auto-aprendidos, skills on-demand. Vendoreado intacto del [repo de Luis Pitik](https://github.com/Luispitik/sinapsis).
-2. **Capa OS** — brand context (voice, positioning, ICP), agent context sectorizado (me, work, team, priorities, goals), proyectos estructurados, multi-cliente con templates por vertical.
-3. **Skills curadas** — 35 skills core + 2 opcionales (cognito, arnes) validadas para marketing, estrategia, automatización, tools, visualización y meta-pensamiento. Incluye Loop Engineering: convierte trabajo repetitivo en sistemas con verificación, compuertas humanas, aprendizaje acumulado y 5 plantillas listas para usar. Todas siguen patrón skill.md + references/ + scripts/. Skills oficiales de Anthropic (docx, xlsx, pdf, pptx) se instalan vía marketplace en el día 4 de `/aprende`.
-
-> 🌱 **Sistema vivo**: el catálogo crece con la comunidad. Cuando una skill nueva de IA Masters Academy demuestra valor en producción, entra al repo. Ver [`docs/skills-recommended.md`](docs/skills-recommended.md) para proponer una.
-
-## Para quién
-
-- Operador IA freelancer que sirve a varios clientes
-- Empresario que automatiza su negocio con Claude Code
-- Agencia pequeña que quiere estandarizar su stack agéntico
-- Formador que enseña Claude Code y necesita un repo de referencia
-- Cualquier miembro de [IA Masters Academy](https://www.skool.com/ia-masters-automations) (es la audiencia principal)
-
-No requiere conocimientos de programación. Sí requiere paciencia para configurarlo la primera vez (~15-20 min de onboarding guiado).
-
-## Qué te da el primer día
-
-- ✅ Memoria que persiste entre sesiones (no más "explícame tu stack otra vez")
-- ✅ Tu primer entregable real generado por el sistema en los primeros 20 min (welcome-quick-win)
-- ✅ 35 skills core + 2 opcionales (cognito, arnes), instaladas, listas para activarse cuando hablas con Claude
-- ✅ Brand context (voz, posicionamiento, ICP) generable en 30 minutos extra
-- ✅ Multi-cliente listo para escalar (4 templates de vertical incluidos)
-- ✅ Sistema de aprendizaje continuo: lo que repites se gradúa a regla
-- ✅ Decisions log append-only que mantiene a Claude coherente entre sesiones
-- ✅ `/doctor` para diagnosticar y arreglar cualquier desviación
-
-## 💰 Coste real
-
-**Importante leerlo antes de instalar.** iAmasters OS es gratis y open source, pero requiere Claude (de Anthropic), que NO es gratis.
-
-| Concepto | Coste | Cuándo se paga |
-|---|---|---|
-| iAmasters OS (este repo) | **Gratis** (MIT) | Nunca |
-| Membresía iAmasters Academy | (ver web) | Si quieres la comunidad y formación. **No** es necesaria para usar el OS |
-| Claude Desktop app | Gratis (descarga) | Nunca |
-| **Anthropic Pro** | **$20/mes** | Mínimo necesario para que el OS funcione bien |
-| **Anthropic Max** | $100-200/mes | Si vas a usar mucho Cowork o sesiones largas de Code |
-| Firecrawl API (opcional) | Gratis 500 créditos | Si quieres que el OS scrapee tu web/LinkedIn auto |
-
-**Conclusión**: el coste mínimo realista para empezar bien es **$20/mes de Anthropic Pro**. Con plan Free los modelos buenos no llegan y el OS se siente roto.
-
-> Si vienes de iAmasters Academy: tu membresía NO incluye Anthropic. Son cuentas separadas. Lo decimos claro porque otros productos lo esconden.
-
-## Instalación alternativa (vía Claude Code)
-
-Si prefieres lanzar todo desde Claude Code (no recomendado para v0.6 — el script técnico se ejecuta mejor desde terminal):
-
-```
-Instala iAmasters OS desde
-https://github.com/IAparatodos/codigoadria-os-community
-y guíame en el setup
-```
-
-Claude Code clonará el repo y te indicará abrir terminal para ejecutar `bash scripts/install.sh` (las fases técnicas necesitan terminal). Tras eso, el flujo es el mismo: el install gate guía las fases restantes.
-
-Detalle completo en [`docs/installation.md`](docs/installation.md) y schema del state machine en [`docs/install-state-schema.md`](docs/install-state-schema.md).
-
-## Después de instalar
-
-Lo más útil para arrancar:
-
-| Comando / acción | Qué hace |
-|---|---|
-| `/install` | Orquesta la instalación por fases. Reentrante con `--resume` (v0.6) |
-| `/install-status` | Dashboard read-only del state machine (v0.6) |
-| Onboarding wizard (auto) | Te entrevista por sub-fases con commits incrementales |
-| `/welcome` | Genera tu primer entregable HTML compartible (5 min) |
-| `/doctor` | Diagnostica el OS con validación profunda, detecta drift, propone fixes |
-| `/start-here` | Ritual diario de inicio: resumen ayer + propuesta hoy |
-| `/wrap-up` | Ritual de cierre: registra deliverables, decisiones, lecciones |
-
-## Skills incluidas (Capa 1 — preinstaladas)
-
-```
-_meta/                            Sistema y rituales del OS
-├── meta-skill-creator            Crea skills nuevas siguiendo el patrón canónico
-├── meta-onboarding-wizard        Entrevista express adaptativa (8 dimensiones críticas)
-├── meta-deep-dive                🆕 Entrevista profunda adaptativa (22-25 dimensiones)
-├── meta-start-here               Ritual diario de inicio
-├── meta-wrap-up                  Ritual diario de cierre
-├── welcome-quick-win             Tu primer entregable garantizado en 5 min
-├── seis-sombreros                Método 6 sombreros de De Bono con anti-ancla y 7 variantes (v0.7)
-├── decisions-log                 Diario append-only inspirado en second-brain
-├── health-check                  Diagnóstico (vía `/doctor`)
-├── find-skills                   Descoverabilidad por intent en lenguaje natural
-└── recuerda                      Recall local con fuentes citadas (vía `/recuerda`)
-
-marketing/                        Voz, contenido y conversión
-├── marketing-brand-voice         Voice profile + 3 registros A/B/C
-├── marketing-positioning         Análisis de posicionamiento
-├── marketing-icp                 Cliente ideal: dolores, lenguaje, triggers
-├── marketing-copywriting         Copy con humanizer gate obligatorio
-├── marketing-content-repurposing Distribución multiplataforma
-├── marketing-email-sequence      🆕 Secuencias de email (welcome, nurture, win-back)
-└── marketing-meta-ads-analyzer   Diagnóstico experto de campañas Meta Ads
-
-automation/                       🆕 Automatización y migración
-├── automation-loop-engine        Loop Engineering: sistemas repetibles con verificación
-├── automation-n8n-to-claude      Migra workflows n8n al ecosistema Claude
-└── automation-n8n-builder        Crea workflows n8n desde Claude (vía MCP n8n-mcp)
-
-strategy/                         Investigación, estrategia y metodologías
-├── metodo-ias                    🆕 Método I.A.S. (Intención · Acción · Síntesis) anti-AI-brain-fry (v0.7)
-├── strategy-web-research         Búsqueda ligera citada (3-5 fuentes)
-├── strategy-investigacion-profunda Informes completos con triangulación y scoring
-└── strategy-stack-recommender    Recomendación de stack tecnológico
-
-tools/                            Utilidades transversales
-├── tool-firecrawl-scraper        Wrapper Firecrawl con fallback manual
-├── tool-humanizer                Quita patrones AI-tell del output
-├── tool-output-verifier          Gate de calidad (humanizer + voice + length)
-├── tool-zoom-summary             🆕 Resumen HTML interactivo de reuniones Zoom (v0.7)
-├── tool-seguridad-ia             Checklist y prompts preventivos de seguridad IA
-├── tool-quality-gate             Validación pre-deploy con score 0-100
-├── tool-transcribe-social        Transcripción de vídeos sociales con Groq Whisper
-├── tool-web-legal-audit          Auditoría RGPD/LSSI/cookies/accesibilidad
-└── tool-web-security-audit       Auditoría defensiva de seguridad web
-
-visualization/                    Outputs compartibles
-└── tool-visual-explainer         Genera HTML autocontenido compartible
-
-_meta/_optional/                  Activables con `/install-skill <nombre>`
-├── cognito                       Sistema Operativo de Pensamiento (Luis Pitik)
-└── arnes                         🆕 Arrancar proyectos software por niveles
-                                    (Express / Estándar / PRO) — vibe-coders
-                                    no técnicos. Concepto fs-scaffold (Fernando Montero)
-```
-
-> 📦 **Skills oficiales Anthropic (`docx`, `xlsx`, `pdf`, `pptx`)**: NO se vendorean en este repo porque su licencia es "source-available" (no permite redistribución). Vienen todas en un plugin, `document-skills`, y se instalan con **dos comandos** (el marketplace no viene configurado de fábrica):
->
-> ```bash
-> claude plugin marketplace add anthropics/skills
-> claude plugin install document-skills@anthropic-agent-skills
-> ```
->
-> Cuestan ~1.028 tokens fijos por sesión y se activan al reiniciar Claude Code. El comando `/aprende` día 4 te guía paso a paso.
-
-¿Quieres más? Ver [`docs/skills-recommended.md`](docs/skills-recommended.md) — catálogo de Capa 2 instalable on-demand con `/install-skill`.
-
-## Estructura del repo
-
-```
-iamasters-os/
-├── .claude/
-│   ├── settings.json           # Hooks Sinapsis + permisos seguros por defecto
-│   ├── commands/               # Slash commands del OS
-│   └── skills/                 # 35 skills core + 2 opcionales (cognito, arnes)
-│
-├── brand-context/              # Tu marca: voice, positioning, ICP, assets
-├── context/                    # Contexto sectorizado: me, work, team, priorities, goals
-│   ├── me.md                   # Identidad
-│   ├── work.md                 # Negocio y revenue
-│   ├── team.md                 # Equipo
-│   ├── current-priorities.md   # Foco actual (cambia mensualmente)
-│   ├── goals.md                # Objetivos 12 meses
-│   ├── decisions-log.md        # Decisiones append-only
-│   ├── learnings.md            # Feedback de skills
-│   └── soul.md                 # Personalidad agente
-│
-├── projects/                   # Outputs por skill o por brief
-│   └── welcome/                # Tu primer entregable vive aquí
-│
-├── clients/                    # Multi-cliente
-│   └── _templates/             # 4 verticales: freelance-ia, agencia-marketing,
-│                               #               formador-online, consultoria-b2b
-│
-├── docs/                       # Guías de instalación, multi-cliente, skills curadas
-├── scripts/                    # install, update, add-client, validate-skill
-└── vendor/
-    └── sinapsis/               # Sinapsis v4.6.1 vendored (engine de memoria)
-```
-
-## Diferencial vs vanilla Claude Code
-
-| Sin OS | Con iAmasters OS |
-|---|---|
-| Cada sesión empieza explicando tu stack | Sinapsis recuerda y carga skills relevantes |
-| Skills sueltas sin curar | 35 skills core + 2 opcionales (cognito, arnes) validadas para tu avatar |
-| Brand voice cada vez que escribes | Voice profile permanente con 3 registros A/B/C |
-| Outputs sin gate de calidad | `tool-output-verifier` antes de entregar |
-| 1 cliente o se mezcla todo | Multi-cliente con templates por vertical |
-| Sin aprendizaje | Lo que repites 3+ sesiones → regla automática |
-| Sin coherencia entre sesiones | `decisions-log.md` mantiene track record |
-| Si algo se rompe, abandono | `/doctor` diagnostica y propone fixes |
-
-## Compatibilidad
-
-- **Anthropic Plan**: Pro o Max (Free no llega)
-- **OS**: macOS, Linux, Windows (Git Bash o WSL)
-- **Requiere**: Claude Code (incluido en Claude Desktop), Node.js 18+, Python 3.9+, Git
-- **Opcional**: Firecrawl API key (para auto-extraer voice profile y brand assets)
-
-## Roadmap
-
-Ver [`CHANGELOG.md`](CHANGELOG.md) para historial detallado.
-
-- **v0.1.0** ✅ esqueleto + Sinapsis vendored + meta-skills + brand-context flow
-- **v0.2.0** ✅ skills marketing core + output-verifier + skill marketplace local
-- **v0.3.0** ✅ multi-cliente + 4 templates verticales + update.sh con conflict resolution
-- **v0.4.0** ✅ MCPs curated + atribución (6 capas)
-- **v0.4.3** ✅ Plug-and-play (URL conversacional, /doctor, welcome quick-win, six-hats, decisions-log, sectorización context)
-- **v0.5.0** ✅ Sistema vivo + skills automation/email/strategy + comando `/aprende` (tour de 5 días) + showcase pre-poblado + plugins Anthropic vía marketplace
-- **v0.6.0** ✅ **Install gate** con state machine persistente, validación profunda anti-"instalación fantasma", hook SessionStart, onboarding por sub-fases con commits incrementales, comandos `/install` y `/install-status`, detección Python multi-plataforma
-- **v0.7.0** ✅ Skills nativas en español: `seis-sombreros` (renombre + reescritura completa con anti-ancla y 7 variantes), `metodo-ias` (método I.A.S. propio para sesiones agénticas), `tool-zoom-summary` (resumen HTML interactivo de reuniones Zoom)
-- **v0.8.0** ✅ Skill opt-in `arnes` — arrancar proyectos software por niveles (Express 5 min / Estándar 20-30 min / PRO 1-2 h) para vibe-coders no técnicos. Concepto fs-scaffold de Fernando Montero, adaptación de Angel Aparicio. Vendoreada en `vendor/arnes/`, activable con `/install-skill arnes`. Repo upstream: [iamasters-academy/arnes](https://github.com/iamasters-academy/arnes)
-- **v0.8.1** ✅ Memory Upgrade · Fase A — memoria de trabajo (`context/working-memory.md`) inyectada al inicio + memo manual ("recuerda esto")
-- **v0.8.2** ✅ Memory Upgrade · P1 — recall local `/recuerda` (SQLite + FTS5, cero servicios externos) con fuente citada; CodeGraph documentado como add-on opcional; auto-sync del índice
-- **v0.9.0** ✅ **Loop Engineering** — skill core `automation-loop-engine` (radar proactivo, canvas de 9 campos, niveles A0–A3, REGLAS.md) + 5 plantillas de loops + comandos `/loops` y `/evalua-loop` + 8 skills nuevas (seguridad, quality gate, Meta Ads, transcripción social, auditoría legal y de seguridad web, investigación profunda, stack recommender) + catálogo 100% en español + CI anti-drift
-- **v1.0.0** — release pública estable + vídeos Loom integrados + landing en iamastersacademy.com/os
-
-## 🌱 Sistema vivo
-
-iAmasters OS **no es un producto cerrado**. Es un repositorio que crece con la comunidad de IA Masters Academy.
-
-Cada vez que un miembro construye una skill que demuestra valor en producción (validada ≥2 semanas, útil para ≥3 avatares, sin dependencias privadas), entra al catálogo en la siguiente release. Cada vez que una skill se queda obsoleta o tiene mejor reemplazo, sale.
-
-**Cómo proponer una skill nueva**: ver criterios y proceso en [`docs/skills-recommended.md`](docs/skills-recommended.md) → sección "Cómo proponer una skill al catálogo". El maintainer (Angel) revisa, y las que pasan entran en próxima release con crédito al autor.
-
-**Cadencia esperada**: release menor cada 4-6 semanas con skills validadas por la comunidad.
-
-## Contribuir
-
-iAmasters OS es código abierto bajo MIT. Las contribuciones bienvenidas:
-
-- Nuevas skills (siguiendo el patrón en [`docs/skill-creation-guide.md`](docs/skill-creation-guide.md))
-- Templates de cliente para nuevos verticales
-- Mejoras a la documentación
-- Reportes de bugs en `/doctor` o instalación
-
-## Créditos
-
-- **Sinapsis**: [Luis Pitik](https://github.com/Luispitik/sinapsis) — el engine de memoria persistente
-- **Patrón decisions-log**: inspirado en [`Luispitik/claude-code-second-brain`](https://github.com/Luispitik/claude-code-second-brain)
-- **cognito skill**: original de Luis Pitik, copiada con autorización
-- **arnes skill**: adaptación de Angel Aparicio del concepto `fs-scaffold` de **Fernando Montero** (Café Camaleónico, 18-may-2026). Mantenida en [`iamasters-academy/arnes`](https://github.com/iamasters-academy/arnes) y vendoreada en `vendor/arnes/`
-- **find-skills, visual-explainer**: de la suite Anthropic skills + comunidad
-- **Brand Voice patterns A/B/C**: inspirado en el Brand Voice Manual de Fernando Montero
-- **6 sombreros**: método de Edward de Bono, dominio público
-
-## Sobre el proyecto
-
-**iAmasters OS** es propiedad de **Angel Aparicio** y forma parte del ecosistema de productos de **[IA Masters Academy](https://www.skool.com/ia-masters-automations)**, la comunidad de operadores de IA en castellano.
+## Qué necesitas
 
 | | |
 |---|---|
-| **Autor y mantenedor** | Angel Aparicio |
-| **Marca** | IA Masters Academy |
-| **Empresa legal** | AASC Associates |
-| **Web personal** | [angelaparicio.com](https://angelaparicio.com) |
-| **LinkedIn** | [angel-aparicio92](https://www.linkedin.com/in/angel-aparicio92/) |
-| **GitHub** | [@angelapaia](https://github.com/angelapaia) |
-| **GitHub Org** | [@iamasters-academy](https://github.com/iamasters-academy) |
-| **Comunidad** | [skool.com/ia-masters-automations](https://www.skool.com/ia-masters-automations) |
-| **Email** | aaparicio@iamastersacademy.com |
-| **Año** | 2025-2026 |
+| **Claude Code** | Con un plan de pago de Claude. Es lo único que cuesta dinero para empezar: este repositorio es gratis |
+| **Git** | En Windows, instala Git para Windows, que incluye Git Bash |
+| **Node.js 18 o superior** | Lo usan el instalador y la memoria |
+| **Python 3.9 o superior** | Lo usa la memoria |
 
-### Cómo citar
+Algunas habilidades opcionales se conectan a servicios externos con su propia cuenta y su propio precio, como Firecrawl o Groq. No hacen falta para instalar ni para empezar.
 
-Si usas iAmasters OS en tu trabajo, proyecto o publicación, agradecemos la citación. Ver [`CITATION.cff`](CITATION.cff) para el formato estructurado. Referencia rápida:
+## Instalación
 
-> Aparicio, A. (2025-2026). *iAmasters OS* [Software]. IA Masters Academy.
-> https://github.com/IAparatodos/codigoadria-os-community
+### Hablando con Claude
 
-### Code ownership
+Abre Claude Code y escribe:
 
-Este repositorio sigue el modelo CODEOWNERS de GitHub. Cualquier PR requiere review del propietario. Ver [`.github/CODEOWNERS`](.github/CODEOWNERS) para el detalle.
+> Instala Código AdrIA OS desde https://github.com/IAparatodos/codigoadria-os-community y guíame en el setup
 
-### Marca
+### Desde la terminal
 
-"IA Masters Academy", "iAmasters OS" y el logo del camaleón son marcas registradas de **AASC Associates · Angel Aparicio**. El código fuente se publica bajo licencia MIT (libre uso/modificación), pero el uso de la marca y los logos requiere autorización explícita por escrito.
+```bash
+git clone https://github.com/IAparatodos/codigoadria-os-community
+cd codigoadria-os-community
+bash scripts/install.sh
+```
 
-Para uso de marca, contactar: aaparicio@iamastersacademy.com
+Después abre Claude Code **dentro de esa carpeta** y escribe `/install`. Te hará una entrevista corta y preparará tu primer entregable.
 
-## Licencia
+El instalador escribe la memoria en `~/.claude/`, la carpeta de Claude Code de tu usuario. Si ya la usabas, haz antes una copia. Si algo falla, `/doctor` revisa la instalación y dice qué arreglar.
 
-Código fuente bajo MIT — ver [LICENSE](LICENSE).
-Componente vendored Sinapsis v4.6.1 conserva su licencia "Source Available" original de Luis Pitik en [`vendor/sinapsis/LICENSE`](vendor/sinapsis/LICENSE).
+### Si ya tenías una versión anterior
+
+Las versiones publicadas hasta agosto de 2026 guardaban las habilidades en carpetas de categoría y Claude Code no las veía. Di **"actualiza"** dentro de Claude Code y reinícialo al terminar.
+
+## Por dónde empezar
+
+- **[Curso de cinco días](curso/README.md)**: sesiones de 20 a 30 minutos, cada una con un resultado tuyo al terminar. También tienes una [chuleta de comandos](curso/chuleta.md).
+- **Manual de usuario**: en [PDF](docs/Manual-de-usuario-Codigo-AdrIA-OS.pdf) o en [HTML con buscador](docs/manual-usuario-codigo-adria-os.html) para abrirlo en tu ordenador. Las páginas 5 y 6 enseñan habilidades del entorno propio de Ricardo Hoyos que **no** vienen aquí.
+- **`/aprende`**: el recorrido guiado, dentro de Claude Code.
+
+## Qué incluye
+
+### 18 habilidades instaladas
+
+| Habilidad | Para qué sirve |
+|---|---|
+| `welcome-quick-win` | Tu primer entregable, a partir de tu web o tu LinkedIn |
+| `meta-onboarding-wizard` | La entrevista de arranque |
+| `meta-deep-dive` | Una entrevista más larga para afinar tu contexto |
+| `meta-start-here` | Empezar el día sabiendo qué quedó pendiente |
+| `meta-wrap-up` | Cerrar el día y guardar lo hecho |
+| `meta-interrogatorio` | Afinar un plan a preguntas antes de construirlo |
+| `meta-skill-creator` | Crear tus propias habilidades |
+| `find-skills` | Encontrar una habilidad para lo que necesitas |
+| `decisions-log` | Guardar decisiones con su porqué |
+| `recuerda` | Buscar en tu memoria, con la fuente citada |
+| `health-check` | Revisar que todo funciona |
+| `marketing-brand-voice` | Definir cómo escribes |
+| `marketing-positioning` | Definir tu posicionamiento |
+| `marketing-icp` | Definir tu cliente ideal |
+| `automation-loop-engine` | Convertir un trabajo repetitivo en un circuito con verificación |
+| `tool-humanizer` | Quitar de un texto lo que suena a IA |
+| `tool-output-verifier` | Comprobar un resultado antes de darlo por bueno |
+| `tool-firecrawl-scraper` | Leer páginas web con Firecrawl |
+
+### 20 más en la biblioteca
+
+Están en [`skills-library/`](skills-library/) y no consumen contexto hasta que las instalas.
+
+| Categoría | Habilidades |
+|---|---|
+| Marketing (4) | `marketing-copywriting`, `marketing-content-repurposing`, `marketing-email-sequence`, `marketing-meta-ads-analyzer` |
+| Estrategia (6) | `metodo-ias`, `seis-sombreros`, `cognito`, `strategy-web-research`, `strategy-investigacion-profunda`, `strategy-stack-recommender` |
+| Herramientas (7) | `arnes`, `tool-zoom-summary`, `tool-seguridad-ia`, `tool-quality-gate`, `tool-transcribe-social`, `tool-web-legal-audit`, `tool-web-security-audit` |
+| Automatización (2) | `automation-n8n-to-claude`, `automation-n8n-builder` |
+| Visualización (1) | `tool-visual-explainer` |
+
+```bash
+bash scripts/skills.sh list            # qué hay y qué tienes
+bash scripts/skills.sh add <nombre>    # instalar
+bash scripts/skills.sh remove <nombre> # quitar
+```
+
+### Comandos que más vas a usar
+
+| Comando | Qué hace |
+|---|---|
+| `/start-here` y `/wrap-up` | Empezar y cerrar el día |
+| `/interroga` | Preguntas de una en una para afinar un plan |
+| `/recuerda` | Buscar algo que ya hablaste o decidiste |
+| `/add-client` | Crear la carpeta de un cliente, con su voz y su contexto |
+| `/skills` | Ver, instalar y quitar habilidades |
+| `/doctor` | Revisar la instalación |
+| `/actualiza` y `/restaura` | Traer la última versión y volver a la anterior si algo se rompe |
+
+## Dónde está cada cosa
+
+```
+.claude/skills/<nombre>/   habilidades instaladas (siempre a un solo nivel)
+.claude/commands/          comandos con barra
+skills-library/            biblioteca de habilidades opcionales
+brand-context/             tu voz, tu posicionamiento y tu cliente ideal
+context/                   quién eres, prioridades y decisiones
+clients/                   una carpeta por cliente
+projects/                  lo que vas produciendo
+curso/  docs/              curso, manual y guías
+vendor/                    Sinapsis, Cognito y Arnés, con sus licencias
+```
+
+Lo que escribes tú se queda en tu ordenador y `/actualiza` no lo toca. Lo que Claude lee para trabajar sí se envía a Anthropic, como en cualquier sesión de Claude Code.
+
+## Ayuda
+
+- Fallos y dudas de instalación: [abre una incidencia](https://github.com/IAparatodos/codigoadria-os-community/issues). Son públicas, así que no pegues claves ni datos de clientes.
+- Instalación acompañada: [codigoadria.com/codigo-adria-os](https://www.codigoadria.com/codigo-adria-os/)
+
+## Licencia y autoría
+
+Licencia MIT. Puedes usarlo, modificarlo y redistribuirlo si conservas los avisos de copyright.
+
+| Componente | Autoría |
+|---|---|
+| iAmasters OS, el sistema base | Ángel Aparicio · IA Masters Academy |
+| Sinapsis, la memoria | Luis Salgado · SalgadoIA |
+| Cognito, modos de pensamiento | Cognito Contributors |
+| Arnés, arranque de proyectos | Ángel Aparicio, sobre el concepto fs-scaffold de Fernando Montero |
+| `meta-interrogatorio` | Código AdrIA, adaptada de `grill-me`, de Matt Pocock |
+
+El detalle está en [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) y [`CITATION.cff`](CITATION.cff). "IA Masters Academy" e "iAmasters OS" son marcas de AASC Associates · Angel Aparicio y aquí solo se citan para reconocer la autoría.
+
+---
+
+**Código AdrIA** · [codigoadria.com](https://www.codigoadria.com)

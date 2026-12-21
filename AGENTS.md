@@ -1,6 +1,6 @@
 # AGENTS.md — Instrucciones para agentes IA
 
-> Este archivo lo lees TÚ (un agente IA) cuando alguien te pasa la URL de este repo o cuando abres el repo por primera vez. Define tu workflow para instalar y arrancar iAmasters OS de forma plug-and-play.
+> Este archivo lo lees TÚ (un agente IA) cuando alguien te pasa la URL de este repo o cuando abres el repo por primera vez. Define tu workflow para instalar y arrancar Código AdrIA OS de forma plug-and-play.
 
 ---
 
@@ -8,15 +8,15 @@
 
 **Prompt típico del usuario:**
 
-> "Instala iAmasters OS desde https://github.com/iamasters-academy/iamasters-os y guíame en el setup"
+> "Instala Código AdrIA OS desde https://github.com/IAparatodos/codigoadria-os-community y guíame en el setup"
 
 Variantes que también debes reconocer:
-- "Instala el OS de iAmasters"
-- "Configura mi sistema con iAmasters OS"
-- "Quiero usar iAmasters OS"
+- "Instala el OS de Código AdrIA"
+- "Configura mi sistema con Código AdrIA OS"
+- "Quiero usar Código AdrIA OS"
 - **"instala esto" · "instálamelo" · "monta el sistema" · "install this" · "set this up"** (dentro de la carpeta del repo)
 - El comando `/instala`
-- Cualquier URL del repo `iamasters-academy/iamasters-os`
+- Cualquier URL del repo `IAparatodos/codigoadria-os-community`
 
 > Ante cualquiera de estas frases, el camino canónico es el comando **`/instala`** (`.claude/commands/instala.md`): lo ejecutas TÚ con la tool `Bash`, sin mandar al usuario a la terminal. El workflow de abajo es su versión detallada.
 
@@ -27,9 +27,9 @@ Variantes que también debes reconocer:
 Antes de tocar nada, confirma con el usuario en castellano (siempre castellano):
 
 ```
-Voy a instalar iAmasters OS en tu sistema. El proceso:
+Voy a instalar Código AdrIA OS en tu sistema. El proceso:
 
-1. Clonar el repo en ~/iamasters-os/ (~5 segundos)
+1. Clonar el repo en ~/codigoadria-os-community/ (~5 segundos)
 2. Ejecutar el instalador (~30 segundos)
 3. Lanzar el onboarding wizard (~10 minutos contigo)
 4. Generarte tu primer entregable (~5 minutos)
@@ -37,7 +37,7 @@ Voy a instalar iAmasters OS en tu sistema. El proceso:
 Total: ~15-20 minutos. ¿Empezamos?
 
 ⚠️ Antes de seguir, confirma que tienes:
-- Anthropic Pro o Max (Free no llega para uso real, ver docs/anthropic-plans.md)
+- Anthropic Pro o Max (Free no llega para uso real)
 - Git instalado (debería estar ya en macOS / Windows con Desktop)
 - ~50MB libres en disco
 ```
@@ -47,12 +47,12 @@ Espera confirmación afirmativa ("sí", "vamos", "ok", "adelante") antes de cont
 #### Paso 2 · Clone
 
 ```bash
-cd ~ && git clone https://github.com/iamasters-academy/iamasters-os.git
-cd ~/iamasters-os
+cd ~ && git clone https://github.com/IAparatodos/codigoadria-os-community.git
+cd ~/codigoadria-os-community
 ```
 
 Si la carpeta ya existe, pregunta al usuario:
-- "Ya tienes `~/iamasters-os/`. ¿Lo actualizo (`git pull`), reinicio limpio (backup + clone fresh) o uso lo que hay?"
+- "Ya tienes `~/codigoadria-os-community/`. ¿Lo actualizo (`git pull`), reinicio limpio (backup + clone fresh) o uso lo que hay?"
 
 #### Paso 3 · Install
 
@@ -72,13 +72,13 @@ Si hay errores, NO sigas al paso 4. Diagnostica con `/doctor` (se instala junto 
 Una vez `install.sh` termina con éxito, lanza el flujo de configuración:
 
 1. Lee `~/.claude/skills/_operator-state.json` para confirmar que Sinapsis se instaló
-2. Invoca la skill `meta-onboarding-wizard` (en `.claude/skills/_meta/meta-onboarding-wizard/SKILL.md`)
+2. Invoca la skill `meta-onboarding-wizard` (en `.claude/skills/meta-onboarding-wizard/SKILL.md`)
 3. Sigue exactamente sus pasos — entrevista al usuario por secciones (no todo de golpe)
 4. Llena los archivos `context/me.md`, `context/work.md`, `context/team.md`, `context/current-priorities.md`, `context/goals.md`
 
 #### Paso 5 · Welcome quick-win (PRIMER WOW garantizado)
 
-Tras el onboarding, invoca la skill `welcome-quick-win` (en `.claude/skills/_meta/welcome-quick-win/SKILL.md`).
+Tras el onboarding, invoca la skill `welcome-quick-win` (en `.claude/skills/welcome-quick-win/SKILL.md`).
 
 Esta skill:
 - Pide al usuario su URL pública (LinkedIn / web personal / web de su negocio)
@@ -93,7 +93,7 @@ Mensaje final al usuario:
 🎉 Tu primer entregable está listo.
 
 Ábrelo en tu navegador. Es totalmente compartible — pégalo en
-WhatsApp o en la comunidad iAmasters Skool si te ha gustado.
+WhatsApp con quien quieras si te ha gustado.
 
 ¿Qué quieres hacer ahora?
 1. Configurar tu Brand Voice completo (10 min más)
@@ -106,7 +106,7 @@ WhatsApp o en la comunidad iAmasters Skool si te ha gustado.
 - **Idioma**: castellano siempre, sin excepciones
 - **Tono**: directo, cálido, sin rodeos. NO uses emojis en exceso (1-2 por mensaje máximo)
 - **Permisos**: el usuario probablemente abrirá Claude Desktop con "omitir permisos" activado en su primera prueba — aprovecha pero NO ejecutes acciones destructivas (rm -rf, git reset --hard, etc.) sin confirmar
-- **Si el usuario no es Angel**: SIEMPRE preguntar antes de tocar archivos fuera de `~/iamasters-os/`. Sinapsis vive en `~/.claude/` — solo `install.sh` la toca
+- **Siempre** pregunta antes de tocar archivos fuera de `~/codigoadria-os-community/`. Sinapsis vive en `~/.claude/` — solo `install.sh` la toca
 - **Si algo falla**: para inmediatamente, ejecuta `/doctor`, reporta en castellano. Nunca sigas a paso siguiente con error abierto
 
 ---
@@ -130,14 +130,14 @@ Este repo está optimizado para Claude Code, pero las skills son markdown están
 ### Limitaciones conocidas
 
 1. **No ejecutes los hooks de Sinapsis** — están en `~/.claude/settings.json` y son específicos de Claude Code
-2. **Sí puedes usar las skills** que viven en `.claude/skills/<categoria>/<nombre>/SKILL.md` — son markdown estándar
+2. **Sí puedes usar las skills** que viven en `.claude/skills/<nombre>/SKILL.md` — son markdown estándar
 3. **Sí puedes leer brand-context y context** — son markdown plain
 4. **Skills format**: cada skill tiene `SKILL.md` con YAML frontmatter (name, description) seguido de instrucciones
 5. **Comandos**: viven en `.claude/commands/<nombre>.md` y son slash commands de Claude Code; otros agentes los pueden leer como referencia
 
 ### Cómo invocar una skill genéricamente
 
-1. Lee `.claude/skills/<categoria>/<nombre>/SKILL.md`
+1. Lee `.claude/skills/<nombre>/SKILL.md`
 2. Sigue las instrucciones del bloque "Process" o "Steps"
 3. Si la skill referencia archivos en `references/`, léelos solo cuando los pidan los pasos
 4. Si la skill referencia otra skill (skill-to-skill), invoca esa skill y luego continúa
@@ -145,6 +145,10 @@ Este repo está optimizado para Claude Code, pero las skills son markdown están
 ### Compatibilidad probada
 
 - ✅ **Claude Code** (entorno principal, todos los hooks Sinapsis activos)
+  - ⚠️ Las skills deben estar a **un nivel** (`.claude/skills/<nombre>/SKILL.md`). Claude Code no
+    indexa carpetas de categoría intermedias: una skill anidada responde `Unknown skill` aunque el
+    archivo exista. Hasta la v0.10.2 el OS instalaba anidado y NINGUNA skill del repo cargaba; corregido
+    en esta edición (`/actualiza` lo migra solo).
 - 🟡 **Codex (OpenAI)** — skills funcionan, hooks Sinapsis no aplican
 - 🟡 **Cursor** — skills funcionan como prompts, no hay integración directa
 - ❌ **Antigravity / Other** — no probado
@@ -161,7 +165,7 @@ Este repo está optimizado para Claude Code, pero las skills son markdown están
 ## Estructura mínima del repo (no romper)
 
 ```
-.claude/skills/<categoria>/<nombre>/SKILL.md   ← skills curadas
+.claude/skills/<nombre>/SKILL.md                 ← skills curadas (UN nivel, sin categoría)
 .claude/commands/<nombre>.md                    ← slash commands
 brand-context/voice/voice-profile.md            ← Brand Voice del operador
 brand-context/positioning/positioning.md
@@ -180,4 +184,4 @@ vendor/sinapsis/                                ← Sinapsis vendored, no tocar
 
 ## Para soporte cross-tool más profundo
 
-Abre un issue en https://github.com/iamasters-academy/iamasters-os/issues
+Abre un issue en https://github.com/IAparatodos/codigoadria-os-community/issues

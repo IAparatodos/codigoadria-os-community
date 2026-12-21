@@ -14,7 +14,7 @@ Capa dinámica que evoluciona con el uso del OS. Aquí vive todo lo que cambia c
 
 Sinapsis (en `~/.claude/skills/_*.json`) guarda el contexto **global del operador** que aplica a todos los proyectos.
 
-Este `context/` guarda el contexto **específico del repo iAmasters OS** que solo aplica aquí (decisiones que tomaste sobre tu marca, learnings de skills propias, etc.).
+Este `context/` guarda el contexto **específico del repo Código AdrIA OS** que solo aplica aquí (decisiones que tomaste sobre tu marca, learnings de skills propias, etc.).
 
 ## Privacidad
 

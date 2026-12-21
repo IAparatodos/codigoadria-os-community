@@ -1,4 +1,4 @@
-# iAmasters OS — CLAUDE.md (project root)
+# Código AdrIA OS · CLAUDE.md (project root)
 
 > Sistema operativo agéntico para operadores de IA.
 > Sinapsis v4.6.1 (engine) + capa OS (brand context, agent context, skills curadas, multi-cliente).
@@ -15,7 +15,7 @@ Antes de responder al primer mensaje del usuario en este repo, **debes** comprob
 
 1. **¿Existe el state file?**
    - Si NO existe → la instalación técnica nunca corrió. **Ofrécete a instalarlo tú** (es lo más cómodo: el usuario no suele usar terminal):
-     > "iAmasters OS aún no está instalado. Te lo instalo yo ahora mismo (Sinapsis + capa OS, ~30s). ¿Le doy?"
+     > "Código AdrIA OS aún no está instalado. Te lo instalo yo ahora mismo (Sinapsis + capa OS, ~30s). ¿Le doy?"
      - Con su OK, ejecuta `bash scripts/install.sh` con la tool `Bash` (ya está permitido en `.claude/settings.json`, no pide permiso). En Windows corre igual vía Git Bash, que Claude Code ya requiere; si `bash` no está disponible, pídele instalar Git Bash.
      - Parsea la salida estructurada (`[OK]`/`[SKIP]`/`[WARN]`/`[ERROR]`). Si hay `[ERROR]`, diagnostica y explícalo en castellano.
      - Cuando termine bien, continúa con `/install` para las fases conversacionales.
@@ -89,7 +89,7 @@ Cuando todo está configurado y la instalación está completa:
 
 ## Actualizar el OS
 
-Cuando el usuario diga **"actualízate"**, **"actualiza el OS"**, **"actualízate a la última versión"**, **"tráete los cambios nuevos"**, **"ponme la última versión de iAmasters OS"** o **"update"** → ejecuta el comando `/actualiza`:
+Cuando el usuario diga **"actualízate"**, **"actualiza el OS"**, **"actualízate a la última versión"**, **"tráete los cambios nuevos"**, **"ponme la última versión de Código AdrIA OS"** o **"update"** → ejecuta el comando `/actualiza`:
 
 ```bash
 git pull --ff-only
@@ -135,7 +135,7 @@ Lo que aporta este repo encima de Sinapsis:
 
 **Memoria de trabajo (memo manual)**: cuando el operador diga *"recuerda esto"*, *"apunta que"*, *"nota que"* o *"para la próxima"*, escribe el ítem en la sección que corresponda de `context/working-memory.md` (Hilos activos / Notas de entorno / Decisiones pendientes), con dedup y respetando el tope. Visible de inmediato en esta sesión; en sesiones futuras se carga al inicio.
 
-**Skills curadas** — modelo Core + Biblioteca: 17 core en `.claude/skills/` (siempre cargadas) + 20 en `skills-library/` instalables con `/skills` (ver registry abajo).
+**Skills curadas** — modelo Core + Biblioteca: 18 core en `.claude/skills/` (siempre cargadas) + 20 en `skills-library/` instalables con `/skills` (ver registry abajo).
 
 **Niveles de proyecto**:
 1. **Single task** — pregunta directa. Output a `projects/<skill-name>/<fecha>-<titulo>/`.
@@ -148,15 +148,15 @@ Lo que aporta este repo encima de Sinapsis:
 
 ---
 
-## Skills registry (v0.10.0)
+## Skills registry
 
-Modelo **Core + Biblioteca**: 17 skills core siempre instaladas (el OS las necesita) + 20 en `skills-library/` que el operador instala a demanda con `/skills`. Cada skill instalada consume contexto en cada sesion (recomendacion Anthropic: <50 cargadas) — instala solo lo que uses.
+Modelo **Core + Biblioteca**: 18 skills core siempre instaladas (el OS las necesita) + 20 en `skills-library/` que el operador instala a demanda con `/skills`. Cada skill instalada consume contexto en cada sesion (recomendacion Anthropic: <50 cargadas) — instala solo lo que uses.
 
 **Routing por intencion (IMPORTANTE)**: si el usuario pide algo que resuelve una skill de la BIBLIOTECA que no tiene instalada, NO digas que no puedes — ofrece instalarla: "Eso lo hace la skill `<nombre>`. ¿La instalo?" → `bash scripts/skills.sh add <nombre>`. Catalogo en vivo: `bash scripts/skills.sh list`.
 
-### Core — siempre instaladas (17)
+### Core — siempre instaladas (18)
 
-#### `_meta/` — sistema (10)
+#### Sistema (11)
 
 | Skill | Descripción corta |
 |---|---|
@@ -167,6 +167,7 @@ Modelo **Core + Biblioteca**: 17 skills core siempre instaladas (el OS las neces
 | `meta-wrap-up` | Ritual diario de cierre |
 | `welcome-quick-win` | Primer entregable en 5 min |
 | `decisions-log` | Diario append-only de decisiones |
+| `meta-interrogatorio` | Interrogatorio de una en una para afinar un plan ANTES de construirlo (`/interroga`) |
 | `health-check` | Diagnóstico del OS con **validación profunda y detección de drift** (v0.6) |
 | `find-skills` | Descubre e instala skills por intención del usuario |
 | `recuerda` | **Recall de memoria local** (SQLite+FTS5) con fuente citada — base para todos, semántico opt-in (v0.8.2) |
@@ -185,7 +186,7 @@ Modelo **Core + Biblioteca**: 17 skills core siempre instaladas (el OS las neces
 
 ### Biblioteca — instalables con `/skills` (20)
 
-Viven en `skills-library/` (cero coste de contexto hasta instalarlas). Instalar: `bash scripts/skills.sh add <nombre>` · Quitar: `remove` · Catálogo: `list`.
+Viven en `skills-library/<categoria>/` (cero coste de contexto hasta instalarlas). Instalar: `bash scripts/skills.sh add <nombre>` · Quitar: `remove` · Catálogo: `list`.
 
 #### `marketing/` (4)
 
@@ -253,7 +254,7 @@ claude plugin install document-skills@anthropic-agent-skills
 
 ### Slash commands
 
-`/instala` · `/install` · `/install-status` · `/start-here` · `/wrap-up` · `/doctor` · `/actualiza` · `/restaura` · `/backup` · `/skills` · `/add-client` · `/install-skill` · `/install-mcp` · `/aprende` · `/deep-dive` · `/recuerda` · `/loops` · `/evalua-loop`
+`/instala` · `/install` · `/install-status` · `/start-here` · `/wrap-up` · `/doctor` · `/actualiza` · `/restaura` · `/backup` · `/skills` · `/add-client` · `/install-skill` · `/install-mcp` · `/aprende` · `/deep-dive` · `/recuerda` · `/interroga` · `/loops` · `/evalua-loop`
 
 `/instala` es el punto de entrada **sin terminal**: se dispara con "instala esto" / "install this" y ejecuta el installer por ti (Mac y Windows con Git Bash). `/install` e `/install-status` gestionan/consultan la instalación por fases una vez arrancada.
 
@@ -290,7 +291,7 @@ Si el operador quiere cambiar el comportamiento de una skill curada ("a partir d
 
 ## Cómo registrar skills nuevas (auto)
 
-Cuando se añade una skill nueva en `.claude/skills/<categoria>/<nombre>/`:
+Cuando se añade una skill nueva en `.claude/skills/<nombre>/`:
 - `/start-here` la detecta y registra en catalog
 - `/wrap-up` actualiza el registry de este CLAUDE.md
 - El comando `/install-skill <github-url>` la valida antes de añadirla
@@ -343,6 +344,39 @@ Para casos donde sí:
 
 ## Soporte y comunidad
 
-- Issues: https://github.com/iamasters-academy/iamasters-os/issues
+- Issues: https://github.com/IAparatodos/codigoadria-os-community/issues
 - Sinapsis upstream: https://github.com/Luispitik/sinapsis
 - Schema doc del install gate: [`docs/install-state-schema.md`](docs/install-state-schema.md)
+
+---
+
+## Qué es Código AdrIA OS
+
+**Código AdrIA OS** es una distribución de **iAmasters OS**, de Ángel Aparicio (MIT), con la
+marca, el curso, el manual y la skill `meta-interrogatorio` de Código AdrIA. Esta es la
+edición de la comunidad: https://github.com/IAparatodos/codigoadria-os-community
+
+- Curso de arranque de cinco días: `curso/README.md`.
+- Manual de usuario: `docs/manual-usuario-codigo-adria-os.html` y su PDF.
+- Las skills van siempre a UN nivel, `.claude/skills/<nombre>/SKILL.md`. Con una carpeta de
+  categoría en medio, Claude Code no las ve. La categoría solo existe en `skills-library/`.
+
+## Quién es el operador (regla dura)
+
+**"Código AdrIA" es el nombre del PRODUCTO. "Ricardo Hoyos" es quien lo distribuye y "Ángel
+Aparicio" es el autor del sistema base. Ninguno es la persona que tienes delante.**
+
+Esos nombres salen por todo el repo. Al arrancar en una máquina nueva, con el
+`operator-state` vacío, son lo único que suena a nombre propio en el contexto. Por tanto, en
+el onboarding y siempre que no sepas quién es el operador:
+
+- **Pregunta y espera.** No propongas un nombre, ni siquiera "¿te llamas X?".
+- Si el usuario ya se ha identificado, usa **su** nombre, nunca el de la marca.
+- Lo mismo con el negocio: que el sistema se llame Código AdrIA no dice a qué se dedica
+  quien lo usa.
+
+## Atribución (no se borra)
+
+La licencia MIT permite usar, modificar y redistribuir este sistema **con la condición** de
+conservar los avisos de copyright. Están en `LICENSE`, `NOTICE`, `CITATION.cff` y en cada
+carpeta de `vendor/`. No los borres ni los "limpies" al preparar una entrega.

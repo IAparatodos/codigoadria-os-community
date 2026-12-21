@@ -1,6 +1,6 @@
 # Skills recomendadas — Capa 2
 
-Las skills core vienen preinstaladas en iAmasters OS. Esta lista recoge skills opcionales para instalar bajo demanda con:
+Las skills core vienen preinstaladas en Código AdrIA OS. Esta lista recoge skills opcionales para instalar bajo demanda con:
 
 ```bash
 /install-skill <url>
@@ -79,7 +79,7 @@ Si prefieres empezar con memoria persistente mínima, revisa:
 https://github.com/Luispitik/claude-code-second-brain
 ```
 
-Es útil si no necesitas skills curadas, multi-cliente ni brand context. iAmasters OS adopta parte del patrón de contexto sectorizado con crédito explícito a Luis Pitik.
+Es útil si no necesitas skills curadas, multi-cliente ni brand context. Código AdrIA OS adopta parte del patrón de contexto sectorizado con crédito explícito a Luis Pitik.
 
 ## Cómo proponer una skill
 
@@ -93,7 +93,7 @@ Incluye:
 - URL de la skill.
 - 1-2 ejemplos de uso real.
 - Categoría sugerida.
-- Por qué sirve a más de un avatar iAmasters.
+- Por qué sirve a más de un avatar de operador.
 - Evidencia de uso en producción durante al menos 2 semanas.
 
 El maintainer revisa y, si pasa, se añade al catálogo en una release futura.

@@ -34,7 +34,7 @@ Si el nombre está en la lista curada (`docs/mcps-curated.md`):
 - Verificar prerequisitos (env vars necesarias, plan API)
 
 Si es URL custom:
-- Avisar al usuario sobre risk (no validado por iAmasters)
+- Avisar al usuario sobre risk (no validado por Código AdrIA)
 - Pedir confirmación
 - Inspeccionar repo para detectar package.json o setup.json del MCP
 

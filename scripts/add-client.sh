@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-#  iAmasters OS — add-client.sh
+#  Código AdrIA OS — add-client.sh
 #  Crea cliente nuevo en clients/<nombre>/ desde un template vertical
 #  Uso: bash scripts/add-client.sh <nombre-cliente> [vertical]
 #       bash scripts/add-client.sh acme-corp freelance-ia
