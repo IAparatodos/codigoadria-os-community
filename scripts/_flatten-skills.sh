@@ -73,6 +73,27 @@ done <<EOF
 $(find "$SKILLS_DIR" -mindepth 2 -maxdepth 2 -type d -exec test -f '{}/SKILL.md' \; -print 2>/dev/null)
 EOF
 
+# Personalizaciones huérfanas: tras un `git pull`, git retira el SKILL.md anidado pero
+# deja el SKILL.local.md del operador, que no conoce. Sin SKILL.md al lado el bucle de
+# arriba no lo ve, y las reglas del operador dejarían de aplicarse sin avisar.
+for orphan in "$SKILLS_DIR"/*/*/SKILL.local.md; do
+    [ -f "$orphan" ] || continue
+    case "$orphan" in *"/_archived/"*) continue ;; esac
+    odir="$(dirname "$orphan")"; name="$(basename "$odir")"; cdir="$(dirname "$odir")"
+    [ -f "$cdir/SKILL.md" ] && continue          # subcarpeta de una skill plana, no categoría
+    [ -f "$SKILLS_DIR/$name/SKILL.md" ] || continue
+    if [ -f "$SKILLS_DIR/$name/SKILL.local.md" ]; then
+        mkdir -p "$ARCHIVE_DIR"
+        mv "$orphan" "$ARCHIVE_DIR/${name}-SKILL.local-$STAMP.md"
+        say "${YELLOW}  ! $name ya tenía SKILL.local.md: el antiguo queda en _archived/ para que lo compares${NC}"
+    else
+        mv "$orphan" "$SKILLS_DIR/$name/SKILL.local.md"
+        say "${CYAN}  -> $name: SKILL.local.md rescatado a la ruta nueva${NC}"
+    fi
+    RESCUED=$((RESCUED+1))
+    rmdir "$odir" "$cdir" 2>/dev/null || true
+done
+
 # Archivos archivados que colgaban de una categoría (<categoria>/_archived/...):
 # se consolidan en .claude/skills/_archived/ para no dejar la carpeta de categoría
 # como fantasma. Siguen anidados respecto a skills/, así que no se indexan.
@@ -101,7 +122,7 @@ for dir in "$SKILLS_DIR"/*/; do
     fi
 done
 
-TOTAL=$((MIGRATED + ARCHIVED))
+TOTAL=$((MIGRATED + ARCHIVED + RESCUED))
 if [ "$TOTAL" -eq 0 ]; then
     say "${GREEN}  ✓ Estructura de skills correcta (un nivel) — nada que migrar${NC}"
 else

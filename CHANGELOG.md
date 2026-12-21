@@ -18,6 +18,7 @@ Edición de la comunidad puesta al día con iAmasters OS 0.11.2.
 ### Fixed
 - **Ninguna skill del repositorio cargaba en Claude Code.** Estaban en carpetas de categoría y Claude Code solo mira un nivel. Ahora viven en `.claude/skills/<nombre>/`.
 - **`/actualiza` arregla también las skills de la biblioteca que instalaste antes.** Seguían en su carpeta de categoría y, si ya habías hecho `git pull`, el script salía sin tocarlas.
+- **Tus `SKILL.local.md` se rescatan también tras un `git pull`.** Se quedaban huérfanos en la carpeta antigua y sus reglas dejaban de aplicarse.
 - Las direcciones de instalación apuntan a este repositorio.
 
 ### Added
