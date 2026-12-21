@@ -1,0 +1,53 @@
+# NOTICE · Atribuciones de terceros
+
+**Código AdrIA OS** se construye sobre software libre con licencia MIT. Esta
+atribución no es cortesía: es la condición que impone la licencia MIT para poder
+usar, modificar y redistribuir este software. Se conserva íntegra en toda copia.
+
+---
+
+## iAmasters OS, el sistema base
+
+- **Autor**: Ángel Aparicio · IA Masters Academy
+- **Repositorio**: https://github.com/iamasters-academy/iamasters-os
+- **Licencia**: MIT · Copyright (c) 2025-2026 Angel Aparicio
+- **Dónde vive aquí**: en la raíz del repositorio (`.claude/`, `scripts/`, `docs/`, `skills-library/`,
+  plantillas), a partir de la versión 0.11.2 y con los cambios que lista `CHANGELOG.md`
+
+Código AdrIA OS es una **distribución** de iAmasters OS: añade marca, una
+skill, un curso y un manual, pero el sistema base es obra de Ángel Aparicio y se
+distribuye con su licencia y su copyright intactos.
+
+## Sinapsis, engine de memoria
+
+- **Autor**: Luis Salgado · SalgadoIA (salgadoia.com)
+- **Licencia**: MIT · Copyright (c) 2026 Luis Salgado / SalgadoIA
+- **Dónde vive aquí**: `vendor/sinapsis/`
+
+## Cognito, sistema operativo de pensamiento
+
+- **Autores**: Cognito Contributors
+- **Licencia**: MIT · Copyright (c) 2026 Cognito Contributors
+- **Dónde vive aquí**: `vendor/cognito/`
+
+## Arnés, arranque de proyectos
+
+- **Autor**: Ángel Aparicio (IA Masters Academy / AASC Associates), sobre el
+  concepto fs-scaffold de Fernando Montero
+- **Licencia**: MIT · Copyright (c) 2026 Angel Aparicio
+- **Dónde vive aquí**: `vendor/arnes/`
+
+---
+
+## Qué añade Código AdrIA
+
+- La skill `meta-interrogatorio` y el comando `/interroga`, adaptación de `grill-me`,
+  de Matt Pocock (aihero.dev)
+- El curso de cinco días (`curso/`) y el manual de usuario (`docs/`)
+- La marca, los textos de esta distribución y los arreglos que lista `CHANGELOG.md`
+
+"IA Masters Academy", "iAmasters OS" y el logotipo del camaleón son marcas de AASC
+Associates · Angel Aparicio. La licencia MIT cubre el código, no esas marcas: aquí se citan
+solo para reconocer la autoría.
+
+El texto completo de cada licencia está en el `LICENSE` de cada carpeta de `vendor/`.

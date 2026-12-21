@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2025-2026 Angel Aparicio · IA Masters Academy
+Copyright (c) 2025-2026 Angel Aparicio · IA Masters Academy (iAmasters OS, the base system)
+Copyright (c) 2026 Ricardo Hoyos · Código AdrIA (additions of this distribution: see NOTICE)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,7 +23,7 @@ SOFTWARE.
 
 ---
 
-## Authorship & Maintenance
+## Authorship of the base system (iAmasters OS)
 
 **Author**: Angel Aparicio
 **Affiliation**: IA Masters Academy (a brand of AASC Associates)
@@ -42,10 +43,13 @@ For trademark usage permissions, contact aaparicio@iamastersacademy.com.
 
 ## Vendored components
 
-This repository includes Sinapsis v4.5 in `vendor/sinapsis/` under its own
-"Source Available" license by Luis Pitik. See `vendor/sinapsis/LICENSE` for
-details. The MIT terms of iAmasters OS do NOT supersede Sinapsis terms over
-the code in `vendor/sinapsis/`.
+Each component keeps its own licence file:
+
+- `vendor/sinapsis/LICENSE`: MIT, Copyright (c) 2026 Luis Salgado / SalgadoIA
+- `vendor/cognito/LICENSE`: MIT, Copyright (c) 2026 Cognito Contributors
+- `vendor/arnes/LICENSE`: MIT, Copyright (c) 2026 Angel Aparicio
+
+See `NOTICE` for the full attribution.
 
 ## How to cite
 

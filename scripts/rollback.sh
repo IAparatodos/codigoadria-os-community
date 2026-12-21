@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-#  iAmasters OS — rollback.sh
+#  Código AdrIA OS — rollback.sh
 #  Deshace la última actualización (update.sh) sin perder nada
 #  - Restaura el código del OS al commit previo al update
 #  - Restaura los datos del operador desde el backup automático
@@ -64,7 +64,7 @@ cd "$REPO_ROOT"
 
 echo ""
 echo -e "${PURPLE}${BOLD}============================================================${NC}"
-echo -e "${PURPLE}${BOLD}  iAmasters OS — Rollback${NC}"
+echo -e "${PURPLE}${BOLD}  Código AdrIA OS — Rollback${NC}"
 echo -e "${PURPLE}${BOLD}============================================================${NC}"
 echo ""
 
@@ -171,6 +171,15 @@ for d in "${USER_DATA_PATHS[@]}"; do
     fi
 done
 echo -e "${GREEN}  OK${NC} $RESTORED rutas restauradas desde el backup"
+
+# El rollback deja el árbol en un estado anterior, así que el commit upstream que
+# update.sh tenía registrado como aplicado ya no describe lo que hay en disco.
+# Se invalida: el siguiente /actualiza vuelve a medir contra HEAD (comportamiento
+# de un primer update) en vez de fiarse de una base que ya no es cierta.
+if [ -f "$REPO_ROOT/.claude/.upstream-state" ]; then
+    rm -f "$REPO_ROOT/.claude/.upstream-state"
+    echo -e "${GREEN}  OK${NC} Estado de upstream invalidado (lo recalcula el próximo /actualiza)"
+fi
 
 echo ""
 echo -e "${GREEN}${BOLD}============================================================${NC}"

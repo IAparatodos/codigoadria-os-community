@@ -1,8 +1,8 @@
 ---
-description: Tour interactivo de 5 días que te enseña a usar iAmasters OS desde cero. Idempotente — retoma donde lo dejaste.
+description: Tour interactivo de 5 días que te enseña a usar Código AdrIA OS desde cero. Idempotente — retoma donde lo dejaste.
 ---
 
-# /aprende — Tour de 5 días por iAmasters OS
+# /aprende — Tour de 5 días por Código AdrIA OS
 
 Tutorial paso-a-paso para alumnos que empiezan desde cero. Cada día son 5-10 minutos. Idempotente: si saltas un día, retoma donde quedaste.
 
@@ -23,7 +23,7 @@ Leer `context/learn-progress.json`. Si no existe:
 
 Si existe, mostrar:
 ```
-Tour de 5 días — iAmasters OS
+Tour de 5 días — Código AdrIA OS
 
 Día 1 ✅ completado
 Día 2 ✅ completado
@@ -51,7 +51,7 @@ Al cerrar el día, marcar en `learn-progress.json` y proponer:
 
 ### Concepto
 
-Una **skill** es una carpeta `.claude/skills/<categoria>/<nombre>/` con un `SKILL.md` que tiene un `description:`. Claude lee TODOS los `description:` al iniciar la sesión y, según lo que tú escribas, activa automáticamente la skill que encaja. Tú no la llamas — ella te encuentra.
+Una **skill** es una carpeta `.claude/skills/<nombre>/` con un `SKILL.md` que tiene un `description:`. Claude lee TODOS los `description:` al iniciar la sesión y, según lo que tú escribas, activa automáticamente la skill que encaja. Tú no la llamas — ella te encuentra.
 
 **Ejemplo real**: tienes instalada `marketing-brand-voice`. Si escribes *"quiero definir cómo escribo, que mis textos suenen a mí"*, Claude activa esa skill solo. No necesitas decir "usa la skill de brand voice".
 

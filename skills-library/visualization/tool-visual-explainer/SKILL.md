@@ -1,11 +1,11 @@
 ---
 name: tool-visual-explainer
-description: Genera páginas HTML autocontenidas y bonitas que explican visualmente sistemas, código, planes, datos o análisis. Úsalo cuando necesites compartir un output complejo (diagrama, comparativa, recap de proyecto, plan review, tabla larga) o cuando otra skill (welcome-quick-win, seis-sombreros, marketing-positioning) cierre con material que el usuario querrá compartir por WhatsApp/Skool/email. Output: HTML5 sin dependencias externas, móvil-first, paleta sobria con acento naranja iAmasters.
+description: Genera páginas HTML autocontenidas y bonitas que explican visualmente sistemas, código, planes, datos o análisis. Úsalo cuando necesites compartir un output complejo (diagrama, comparativa, recap de proyecto, plan review, tabla larga) o cuando otra skill (welcome-quick-win, seis-sombreros, marketing-positioning) cierre con material que el usuario querrá compartir por WhatsApp/Skool/email. Output: HTML5 sin dependencias externas, móvil-first, paleta sobria con acento turquesa de Código AdrIA.
 ---
 
 # tool-visual-explainer
 
-> Inspirado en la skill `visual-explainer` de la suite Anthropic + comunidad. Adaptada al patrón iAmasters OS con paleta y branding del repo.
+> Inspirado en la skill `visual-explainer` de la suite Anthropic + comunidad. Adaptada al patrón Código AdrIA OS con paleta y branding del repo.
 
 ## Cuándo se invoca
 
@@ -78,7 +78,7 @@ Usa este esqueleto base. Es deliberadamente simple — no compitas con sitios we
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .hero {
-      border-bottom: 2px solid #ff8c42;
+      border-bottom: 2px solid #4dd2d0;
       padding-bottom: 16px;
       margin-bottom: 24px;
     }
@@ -89,7 +89,7 @@ Usa este esqueleto base. Es deliberadamente simple — no compitas con sitios we
       color: #1a1a1a;
       margin-top: 32px;
       margin-bottom: 12px;
-      border-left: 4px solid #ff8c42;
+      border-left: 4px solid #4dd2d0;
       padding-left: 12px;
     }
     h3 { font-size: 16px; margin-top: 20px; margin-bottom: 8px; color: #333; }
@@ -97,8 +97,8 @@ Usa este esqueleto base. Es deliberadamente simple — no compitas con sitios we
     ul, ol { padding-left: 24px; margin-bottom: 16px; }
     li { margin-bottom: 6px; }
     blockquote {
-      border-left: 4px solid #b794f4;
-      background: #faf5ff;
+      border-left: 4px solid #3f6f7b;
+      background: #eef7f7;
       padding: 12px 16px;
       margin: 16px 0;
       border-radius: 4px;
@@ -115,14 +115,14 @@ Usa este esqueleto base. Es deliberadamente simple — no compitas con sitios we
     th { background: #f5f5f5; font-weight: 600; color: #333; }
     tr:hover { background: #fafafa; }
     .metric-card {
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
+      background: #eef7f7;
+      border: 1px solid #cbdedc;
       border-radius: 8px;
       padding: 16px;
       margin: 12px 0;
     }
     .metric-card .label { font-size: 13px; color: #666; }
-    .metric-card .value { font-size: 24px; font-weight: bold; color: #ff8c42; }
+    .metric-card .value { font-size: 24px; font-weight: bold; color: #3f6f7b; }
     pre, code {
       font-family: "SF Mono", Monaco, Consolas, monospace;
       background: #f5f5f5;
@@ -132,7 +132,7 @@ Usa este esqueleto base. Es deliberadamente simple — no compitas con sitios we
     }
     pre { padding: 12px; overflow-x: auto; }
     .cta {
-      background: linear-gradient(135deg, #ff8c42, #ffa66f);
+      background: linear-gradient(135deg, #3f6f7b, #102e35);
       color: white;
       padding: 16px 20px;
       border-radius: 8px;
@@ -167,7 +167,7 @@ Usa este esqueleto base. Es deliberadamente simple — no compitas con sitios we
     {{ blocks }}
 
     <footer>
-      Generado por iAmasters OS · <a href="https://iamastersacademy.com">iamastersacademy.com</a>
+      Generado por Código AdrIA OS · <a href="https://www.codigoadria.com">codigoadria.com</a>
     </footer>
   </div>
 </body>
@@ -228,12 +228,12 @@ Ninguna directamente. Esta skill es **invocada por** otras (`welcome-quick-win`,
 - **Contenido > 100KB**: dividir en múltiples HTMLs (uno por sección) o sugerir resumen.
 - **Tabla con >20 filas**: añadir scroll horizontal + considerar paginación visual.
 - **Idioma del contenido distinto a castellano**: respeta el idioma de input. El framework HTML (footer, meta) se mantiene en castellano salvo override.
-- **Usuario quiere paleta distinta a la naranja iAmasters**: aceptar override en input (`brand_color: "#XYZ"`). Default mantiene paleta del OS.
+- **Usuario quiere paleta distinta a la de Código AdrIA**: aceptar override en input (`brand_color: "#XYZ"`). Default mantiene paleta del OS.
 - **HTML para email**: muchos clientes email rompen estilos. Si destino es email, simplificar (pocos colores, sin gradient en CTA, tipografía estándar) y avisar al usuario.
 
 ## Notas de diseño
 
 - **Móvil-first**: el HTML se ve más en móviles (compartido por WhatsApp) que en desktop. Probar legibilidad en pantalla 360px ancho.
 - **Sin JS**: aplicaciones de mensajería NO ejecutan JS. Si necesitas interactividad (toggle, accordion), usa `<details>` y `<summary>` (HTML semántico, funciona sin JS).
-- **Paleta iAmasters**: naranja `#ff8c42` (acento principal), morado `#b794f4` (citas/secundario), gris `#fafafa` (fondo). Coherente con README badges.
+- **Paleta Código AdrIA**: turquesa `#4dd2d0` (acento principal), petróleo `#3f6f7b` (citas/secundario), gris `#fafafa` (fondo).
 - **Sin tracking**: no embebas Google Analytics ni similares. El HTML es del usuario.

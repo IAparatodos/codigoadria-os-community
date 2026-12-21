@@ -1,6 +1,6 @@
 # Automatizaciones: cómo hacer que el OS trabaje solo
 
-Esta guía es para miembros que usan iAmasters OS desde Claude Desktop o Claude Code y quieren dejar tareas repetitivas funcionando con menos fricción. No necesitas terminal para entenderla: piensa en rutinas, loops y compuertas humanas.
+Esta guía es para miembros que usan Código AdrIA OS desde Claude Desktop o Claude Code y quieren dejar tareas repetitivas funcionando con menos fricción. No necesitas terminal para entenderla: piensa en rutinas, loops y compuertas humanas.
 
 La idea no es automatizarlo todo desde el primer día. La idea es convertir primero las tareas repetibles en sistemas pequeños, verificables y con una pausa humana antes de cualquier acción sensible.
 
@@ -94,7 +94,7 @@ En la app:
 5. Instrucción:
 
 ```text
-Corre el loop de revisión semanal de iAmasters OS. Usa el contexto del repo actual, revisa prioridades, decisiones y proyectos activos, y prepara un resumen para aprobación humana. No publiques ni envíes nada.
+Corre el loop de revisión semanal de Código AdrIA OS. Usa el contexto del repo actual, revisa prioridades, decisiones y proyectos activos, y prepara un resumen para aprobación humana. No publiques ni envíes nada.
 ```
 
 ### Paso 4 · Revisa la primera ejecución automática

@@ -1,9 +1,17 @@
 #!/bin/bash
 # ============================================================
-#  iAmasters OS — skills.sh
+#  Código AdrIA OS — skills.sh
 #  Gestión de la biblioteca de skills (modelo Core + Biblioteca)
 #
 #  - Core (.claude/skills/): siempre instaladas, el OS las necesita
+#
+#  ⚠️  ESTRUCTURA DE INSTALACION: PLANA, .claude/skills/<nombre>/SKILL.md
+#      Claude Code SOLO indexa un nivel bajo skills/ (verificado en el loader
+#      del CLI y en la doc oficial). Una carpeta de categoria intermedia hace
+#      que la skill NO exista para el tool Skill ("Unknown skill").
+#      La categoria vive en la BIBLIOTECA (skills-library/<categoria>/) y en el
+#      prefijo del nombre (marketing-, tool-, strategy-, automation-). NO la
+#      reintroduzcas en el destino: scripts/ci/check-skills-depth.sh lo bloquea.
 #  - Biblioteca (skills-library/): catálogo curado, se instalan a demanda
 #    (cada skill instalada ocupa contexto; Anthropic recomienda <50 cargadas)
 #
@@ -79,7 +87,7 @@ say() { $QUIET || printf "%b\n" "$1"; }
 
 do_add() {
     local name="$1" as_dep="${2:-}"
-    local src dst category
+    local src dst
 
     if [ -n "$(inst_path "$name")" ]; then
         [ -z "$as_dep" ] && say "${GREEN}  ✓ $name ya está instalada${NC}"
@@ -99,9 +107,9 @@ do_add() {
         do_add "$dep" "dep"
     done
 
-    category="$(basename "$(dirname "$src")")"
-    dst="$INST_DIR/$category/$name"
-    mkdir -p "$(dirname "$dst")"
+    # destino PLANO: la categoria de la biblioteca no se replica aqui (ver header)
+    dst="$INST_DIR/$name"
+    mkdir -p "$INST_DIR"
     cp -R "$src" "$dst"
 
     if [ -n "$as_dep" ]; then

@@ -1,4 +1,4 @@
-# Quickstart — primeros 30 minutos con iAmasters OS
+# Quickstart — primeros 30 minutos con Código AdrIA OS
 
 > Para alguien que clonó el repo, ejecutó `bash scripts/install.sh` y abrió Claude Code dentro del repo.
 

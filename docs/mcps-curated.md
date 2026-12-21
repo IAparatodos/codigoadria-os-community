@@ -1,4 +1,4 @@
-# MCPs curados para iAmasters OS
+# MCPs curados para Código AdrIA OS
 
 > Lista validada de Model Context Protocol servers útiles para operadores IA.
 > Cada entrada incluye: para qué sirve, cuándo usarlo, instalación, riesgo de tokens, alternativas.

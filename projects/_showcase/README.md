@@ -1,4 +1,4 @@
-# Showcase — Qué puede generar iAmasters OS
+# Showcase — Qué puede generar Código AdrIA OS
 
 Esta carpeta contiene **4 outputs reales generados por el sistema** con datos sintéticos. Sirven como referencia visual de qué tipo de resultados puedes esperar antes de generar los tuyos.
 

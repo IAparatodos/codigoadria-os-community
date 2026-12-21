@@ -12,7 +12,7 @@ version: 1.0.0
 
 ## Qué es
 
-Cognito es un sistema operativo cognitivo independiente que orquesta 7 modos de pensamiento según 5 fases de proyecto. iAmasters OS la vendorea **intacta** porque es un producto separado de Luis con su propio versionado, tests y documentación.
+Cognito es un sistema operativo cognitivo independiente que orquesta 7 modos de pensamiento según 5 fases de proyecto. Código AdrIA OS la vendorea **intacta** porque es un producto separado de Luis con su propio versionado, tests y documentación.
 
 ## Cómo se carga
 
@@ -21,7 +21,7 @@ La skill REAL vive en `~/.claude/skills/cognito/SKILL.md` (instalación global d
 **Cuando Claude Code activa la skill `cognito`, lee `~/.claude/skills/cognito/SKILL.md`** — no este archivo. Este wrapper solo existe para:
 
 1. Documentar que la skill está disponible en el OS
-2. Mantener el patrón de "una carpeta por skill en `.claude/skills/_meta/`"
+2. Mantener el patrón de "una carpeta por skill en `.claude/skills/<nombre>/`"
 3. Permitir que `find-skills` y `health-check` la detecten en el inventario
 
 ## Modos cognito (resumen)
@@ -46,7 +46,7 @@ Para detalle completo, ver `~/.claude/skills/cognito/SKILL.md` o `vendor/cognito
 
 ## Modo guiado vs completo
 
-iAmasters OS añade UNA capa sobre cognito: durante el onboarding, `meta-onboarding-wizard` pregunta si quieres modo **guiado** (4 modos esenciales auto-elegidos por contexto) o **completo** (los 7 modos × 5 fases = 35 combinaciones disponibles para elegir manualmente).
+Código AdrIA OS añade UNA capa sobre cognito: durante el onboarding, `meta-onboarding-wizard` pregunta si quieres modo **guiado** (4 modos esenciales auto-elegidos por contexto) o **completo** (los 7 modos × 5 fases = 35 combinaciones disponibles para elegir manualmente).
 
 La preferencia se guarda en `~/.claude/skills/_operator-state.json` como `cognitoMode: "guiado" | "completo"`.
 
@@ -67,4 +67,4 @@ Cognito puede invocar skills que detectan modos auto-triggered. No las nombramos
 
 ## Crédito
 
-Skill autoría de **Luis Pitik** ([github.com/Luispitik](https://github.com/Luispitik)). iAmasters OS la usa con respeto al patrón "vendoring intacto" + atribución completa. Ver `vendor/cognito/LICENSE` y `vendor/cognito/AUTHORS.md`.
+Skill autoría de **Luis Pitik** ([github.com/Luispitik](https://github.com/Luispitik)). Código AdrIA OS la usa con respeto al patrón "vendoring intacto" + atribución completa. Ver `vendor/cognito/LICENSE` y `vendor/cognito/AUTHORS.md`.

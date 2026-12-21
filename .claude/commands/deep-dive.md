@@ -8,7 +8,7 @@ Lanza la skill `meta-deep-dive`, que profundiza el contexto del operador en 22-2
 
 ## Cuándo ejecutarla
 
-- Después de instalar iAmasters OS (el wizard inicial te lo recomienda)
+- Después de instalar Código AdrIA OS (el wizard inicial te lo recomienda)
 - Cuando el sistema te avise en `/start-here` que está pendiente
 - Cuando los outputs del sistema empiecen a sentirse genéricos y quieras profundizar
 - Tras un cambio importante en tu negocio o vida personal (relanzarla refresca el contexto)

@@ -1,10 +1,10 @@
 ---
-description: Ritual de inicio de sesión iAmasters OS. Carga contexto, recapitula pendientes, propone tarea del día.
+description: Ritual de inicio de sesión Código AdrIA OS. Carga contexto, recapitula pendientes, propone tarea del día.
 ---
 
 # /start-here
 
-Invoca la skill `meta-start-here` que vive en `.claude/skills/_meta/meta-start-here/SKILL.md`.
+Invoca la skill `meta-start-here` que vive en `.claude/skills/meta-start-here/SKILL.md`.
 
 ## Qué hace
 

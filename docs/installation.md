@@ -1,4 +1,4 @@
-# Instalación de iAmasters OS
+# Instalación de Código AdrIA OS
 
 ## Prerequisitos
 
@@ -10,8 +10,8 @@
 ## Instalación rápida
 
 ```bash
-git clone <url-repo> iamasters-os
-cd iamasters-os
+git clone https://github.com/IAparatodos/codigoadria-os-community
+cd codigoadria-os-community
 bash scripts/install.sh
 ```
 
@@ -28,7 +28,7 @@ Tiempo total: ~30 segundos.
 ## Primer arranque
 
 ```bash
-cd iamasters-os
+cd codigoadria-os-community
 claude
 ```
 
@@ -78,7 +78,7 @@ Dentro de Claude Code:
 ## Update a versión nueva
 
 ```bash
-cd iamasters-os
+cd codigoadria-os-community
 git pull
 bash scripts/update.sh    # (en v0.3.0+)
 ```
@@ -98,5 +98,5 @@ rm -rf ~/.claude/skills/skill-router
 
 # Eliminar el repo (¡cuidado: borra brand-context y projects!)
 # Mejor: simplemente no lo uses más
-rm -rf iamasters-os
+rm -rf codigoadria-os-community
 ```

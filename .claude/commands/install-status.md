@@ -1,5 +1,5 @@
 ---
-description: Dashboard del estado de instalación iAmasters OS. Lee ~/.claude/skills/_install-state.json y muestra qué fases están done, in-progress, failed o pending. Solo lectura — no modifica nada. Útil cuando el usuario duda de si la instalación está bien o quiere saber por qué algo no funciona.
+description: Dashboard del estado de instalación Código AdrIA OS. Lee ~/.claude/skills/_install-state.json y muestra qué fases están done, in-progress, failed o pending. Solo lectura — no modifica nada. Útil cuando el usuario duda de si la instalación está bien o quiere saber por qué algo no funciona.
 ---
 
 # /install-status
@@ -11,7 +11,7 @@ Muestra el estado actual de la instalación. Read-only.
 ### Paso 1 · Leer state
 
 Lee `~/.claude/skills/_install-state.json`. Si no existe:
-> "iAmasters OS no está instalado en este sistema. Ejecuta desde terminal:
+> "Código AdrIA OS no está instalado en este sistema. Ejecuta desde terminal:
 >
 > ```bash
 > bash scripts/install.sh
@@ -24,7 +24,7 @@ Para.
 Formato exacto:
 
 ```
-📦 iAmasters OS · Installation status
+📦 Código AdrIA OS · Installation status
 
 Repo:        <repoPath>
 Started:     <startedAt>

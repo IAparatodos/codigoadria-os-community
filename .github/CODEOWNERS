@@ -1,22 +1,7 @@
-# CODEOWNERS — iAmasters OS
-# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# CODEOWNERS · Código AdrIA OS (edición comunidad)
+# Revisor por defecto de todo el repositorio.
+* @IAparatodos
 
-# Owner global del repo: cualquier PR requiere review
-* @angelapaia
-
-# (Cuando la org tenga teams configurados, sustituir por:)
-# * @iamasters-academy/owners
-
-# Áreas específicas
-/.claude/skills/_meta/  @angelapaia
-/.claude/skills/marketing/ @angelapaia
-/vendor/sinapsis/  @angelapaia
-/scripts/  @angelapaia
-/docs/  @angelapaia
-
-# El repo es propiedad de:
-# Angel Aparicio · IA Masters Academy (a brand of AASC Associates)
-# Contacto: aaparicio@iamastersacademy.com
-# Web: https://angelaparicio.com
-# LinkedIn: https://www.linkedin.com/in/angel-aparicio92/
-# Comunidad: https://www.skool.com/ia-masters-automations
+# El sistema base es iAmasters OS, de Angel Aparicio (IA Masters Academy).
+# Repositorio original: https://github.com/iamasters-academy/iamasters-os
+# Los créditos completos están en LICENSE, NOTICE y CITATION.cff.

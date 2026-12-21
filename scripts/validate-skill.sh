@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-#  iAmasters OS — validate-skill.sh
+#  Código AdrIA OS — validate-skill.sh
 #  Descarga y valida una skill desde GitHub antes de instalarla
 #  Uso: bash scripts/validate-skill.sh <github-url>
 # ============================================================
@@ -31,7 +31,7 @@ fi
 
 # Generate temp dir
 HASH=$(echo "$URL" | shasum | cut -c1-12)
-TMP_DIR="/tmp/iamasters-os-skill-validate-$HASH"
+TMP_DIR="/tmp/codigoadria-os-skill-validate-$HASH"
 rm -rf "$TMP_DIR"
 mkdir -p "$TMP_DIR"
 
@@ -247,11 +247,11 @@ echo
 echo -e "${BOLD}Para instalar (si decides hacerlo):${NC}"
 if $CONFLICT; then
     echo -e "  ${YELLOW}Hay conflicto de nombre. Decide:${NC}"
-    echo -e "  1) Reemplazar local: ${CYAN}cp -r $SKILL_PATH .claude/skills/<categoria>/$SKILL_NAME/${NC}"
+    echo -e "  1) Reemplazar local: ${CYAN}cp -r $SKILL_PATH .claude/skills/$SKILL_NAME/${NC}"
     echo -e "     (haz backup primero!)"
     echo -e "  2) Instalar con nombre distinto: edita SKILL.md frontmatter 'name:' y luego copia"
 else
-    echo -e "  ${CYAN}cp -r $SKILL_PATH .claude/skills/<categoria>/$SKILL_NAME/${NC}"
+    echo -e "  ${CYAN}cp -r $SKILL_PATH .claude/skills/$SKILL_NAME/${NC}"
     echo -e "  Donde <categoria> es: _meta, marketing, operations, strategy, tools, visualization"
 fi
 echo
