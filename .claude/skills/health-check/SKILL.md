@@ -237,7 +237,7 @@ State machine: <X>/5 required phases done · <currentPhase>
 🟢 goals.md (180 chars)
 
 ### Skills curadas
-🟢 27/27 skills core presentes
+🟢 18/18 skills core presentes
 
 ### Settings
 🟢 Repo settings.json válido

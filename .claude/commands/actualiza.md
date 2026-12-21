@@ -8,7 +8,7 @@ Trae la última versión del OS y la instala sin tocar nada tuyo.
 
 ## Proceso
 
-1. Confirmar que estamos dentro de el repo de Código AdrIA OS (existe `vendor/sinapsis/` y `CLAUDE.md` con "Código AdrIA OS"). Si no, avisar y parar.
+1. Confirmar que estamos dentro del repo de Código AdrIA OS (existe `vendor/sinapsis/` y `CLAUDE.md` con "Código AdrIA OS"). Si no, avisar y parar.
 2. Avisar al usuario qué versión tiene ahora (badge del README o `version` de `CITATION.cff`) y que vas a actualizar.
 3. Ejecutar, en este orden:
    ```bash

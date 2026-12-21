@@ -1,7 +1,7 @@
 # Changelog
 
 Todos los cambios notables se documentan aquí. Las entradas hasta la 0.11.2 son de iAmasters OS,
-el sistema base, y se conservan como las escribió su autor.
+el sistema base, y se conservan como las escribió su autor. Su hoja de ruta está en el repositorio original.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
