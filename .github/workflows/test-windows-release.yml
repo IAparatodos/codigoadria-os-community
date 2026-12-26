@@ -23,8 +23,8 @@ jobs:
           test ! -e ~/.claude
           mkdir ~/AgenciaLaura
           cd ~/AgenciaLaura
-          curl -fsSL https://github.com/IAparatodos/codigoadria-os-community/releases/download/v2026.12.26/codigo-adria-os-2026.12.26.zip -o os.zip
-          echo 'de0d581c6c593d626e50cef61a8f0dabdcdf2afe7b7a2340daa70e0161516492  os.zip' | sha256sum -c
+          curl -fsSL https://github.com/IAparatodos/codigoadria-os-community/releases/download/v2026.12.26.1/codigo-adria-os-2026.12.26.1.zip -o os.zip
+          echo 'be7ca6a9f42f5234df6226b06c2e0a17947d4725989940c8b60d84dd4e85e4f7  os.zip' | sha256sum -c
           python -m zipfile -e os.zip .
           cd codigoadria-os-community
           test -f CLAUDE.md
@@ -49,6 +49,12 @@ jobs:
           set -euo pipefail
           cd ~/AgenciaLaura/codigoadria-os-community
           bash scripts/install.sh --resume
+          python - <<'PY'
+          import json, pathlib
+          settings=json.loads((pathlib.Path.home()/".claude/settings.json").read_text(encoding="utf-8"))
+          gate=[h["command"] for g in settings["hooks"]["SessionStart"] for h in g["hooks"] if "_install-gate.sh" in h.get("command","")]
+          assert gate==["bash ~/.claude/skills/_install-gate.sh"], gate
+          PY
           bash ~/.claude/skills/_install-gate.sh | tee ~/gate.json
       - name: Check state, path, Python and SessionStart
         run: |
