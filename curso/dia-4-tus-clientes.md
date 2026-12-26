@@ -100,3 +100,11 @@ tomará justo como lo que es.
 ---
 
 **Mañana:** la rutina que sostiene todo esto → [Día 5](dia-5-la-rutina.md)
+
+## Práctica adicional para un nuevo cliente
+
+Antes de la primera reunión, pide «Usa lead-research-brief para separar lo confirmado de las hipótesis y preparar tres preguntas. Utiliza solo las fuentes que te doy». Si la empresa ya figura en tu sistema, revisa su expediente. Usa `/add-client` para crear una carpeta nueva cuando corresponda.
+
+Prueba con una panadería ficticia. Abre su espacio y pide «/interroga Queremos elegir la hora de recogida de una tarta. ¿Quién aprueba el presupuesto y cómo comprobaremos la recogida?». Cuando hayas revisado el resumen, pide «Usa nuevo-proyecto para preparar el ticket 42 en la carpeta de la panadería. Enséñame el documento antes de guardarlo». Debe separar la aprobación del diseño de la autorización para desarrollarlo.
+
+[Consulta los procedimientos de la ampliación](../docs/habilidades-practicas.md).

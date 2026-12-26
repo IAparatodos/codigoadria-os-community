@@ -70,7 +70,7 @@ skills propias están protegidos por diseño. Lo que se actualiza es el motor.
 
 ## Cuando quieras más
 
-- `/skills`: el catálogo. 18 instaladas y 20 más esperando; instala solo lo que uses,
+- `/skills`: el catálogo. 20 instaladas y 74 más esperando; instala solo lo que uses,
   porque cada skill instalada ocupa sitio en cada conversación.
 - `/install-mcp`: conectar herramientas externas que ya uses.
 - `/deep-dive`: una entrevista larga que afina tu contexto mucho más que el arranque

@@ -135,7 +135,7 @@ Lo que aporta este repo encima de Sinapsis:
 
 **Memoria de trabajo (memo manual)**: cuando el operador diga *"recuerda esto"*, *"apunta que"*, *"nota que"* o *"para la próxima"*, escribe el ítem en la sección que corresponda de `context/working-memory.md` (Hilos activos / Notas de entorno / Decisiones pendientes), con dedup y respetando el tope. Visible de inmediato en esta sesión; en sesiones futuras se carga al inicio.
 
-**Skills curadas** — modelo Core + Biblioteca: 18 core en `.claude/skills/` (siempre cargadas) + 20 en `skills-library/` instalables con `/skills` (ver registry abajo).
+**Skills curadas** — modelo Core + Biblioteca: 20 core en `.claude/skills/` (siempre cargadas) + 74 en `skills-library/` instalables con `/skills` (ver registry abajo).
 
 **Niveles de proyecto**:
 1. **Single task** — pregunta directa. Output a `projects/<skill-name>/<fecha>-<titulo>/`.
@@ -150,11 +150,11 @@ Lo que aporta este repo encima de Sinapsis:
 
 ## Skills registry
 
-Modelo **Core + Biblioteca**: 18 skills core siempre instaladas (el OS las necesita) + 20 en `skills-library/` que el operador instala a demanda con `/skills`. Cada skill instalada consume contexto en cada sesion (recomendacion Anthropic: <50 cargadas) — instala solo lo que uses.
+Modelo **Core + Biblioteca**: 20 skills core siempre instaladas (el OS las necesita) + 74 en `skills-library/` que el operador instala a demanda con `/skills`. Cada skill instalada consume contexto en cada sesion (recomendacion Anthropic: <50 cargadas) — instala solo lo que uses.
 
 **Routing por intencion (IMPORTANTE)**: si el usuario pide algo que resuelve una skill de la BIBLIOTECA que no tiene instalada, NO digas que no puedes — ofrece instalarla: "Eso lo hace la skill `<nombre>`. ¿La instalo?" → `bash scripts/skills.sh add <nombre>`. Catalogo en vivo: `bash scripts/skills.sh list`.
 
-### Core — siempre instaladas (18)
+### Core — siempre instaladas (20)
 
 #### Sistema (11)
 
@@ -167,6 +167,8 @@ Modelo **Core + Biblioteca**: 18 skills core siempre instaladas (el OS las neces
 | `meta-wrap-up` | Ritual diario de cierre |
 | `welcome-quick-win` | Primer entregable en 5 min |
 | `decisions-log` | Diario append-only de decisiones |
+| `lead-research-brief` | Conocer a un cliente nuevo y preparar una reunión comercial con fuentes |
+| `nuevo-proyecto` | Abrir un proyecto interno o dentro de un cliente |
 | `meta-interrogatorio` | Interrogatorio de una en una para afinar un plan ANTES de construirlo (`/interroga`) |
 | `health-check` | Diagnóstico del OS con **validación profunda y detección de drift** (v0.6) |
 | `find-skills` | Descubre e instala skills por intención del usuario |
@@ -184,7 +186,7 @@ Modelo **Core + Biblioteca**: 18 skills core siempre instaladas (el OS las neces
 | `tool-humanizer` | Quita patrones AI-tell |
 | `tool-output-verifier` | Gate de calidad |
 
-### Biblioteca — instalables con `/skills` (20)
+### Biblioteca — instalables con `/skills` (74)
 
 Viven en `skills-library/<categoria>/` (cero coste de contexto hasta instalarlas). Instalar: `bash scripts/skills.sh add <nombre>` · Quitar: `remove` · Catálogo: `list`.
 
@@ -232,6 +234,65 @@ Viven en `skills-library/<categoria>/` (cero coste de contexto hasta instalarlas
 | Skill | Descripción |
 |---|---|
 | `tool-visual-explainer` | HTML autocontenido compartible |
+
+#### `practica/` (54)
+
+| Habilidad | Aplicación |
+|---|---|
+| `rescate-infra` | Recuperar un servicio propio tras una caída |
+| `tienda-alta-producto` | Dar de alta una referencia de tienda desde tarifa |
+| `tienda-asesor-compra` | Aconsejar una compra con catálogo real |
+| `tienda-recuperar-filtros` | Diagnosticar filtros de catálogo rotos |
+| `tienda-oferta-portada` | Preparar una promoción de portada |
+| `tienda-campanas-meta` | Diseñar una campaña de ventas en Meta |
+| `tienda-seo-categoria` | Optimizar una categoría de comercio electrónico |
+| `tienda-arquitectura` | Diseñar una jerarquía de categorías |
+| `tienda-mensajes-cliente` | Responder a dudas de pedido o incidencias |
+| `tienda-textos-categorias` | Redactar textos de categoría a partir del surtido |
+| `tienda-seo` | Priorizar SEO de tienda |
+| `tienda-silo-saneamiento` | Estructurar un catálogo de saneamiento |
+| `texto-leccion` | Escribir la presentación de una lección desde su transcripción |
+| `video-lanzamiento` | Crear una demostración breve de una web o producto |
+| `codex-update` | Planificar la actualización del CLI de Codex en un equipo propio |
+| `auditoria-automatizacion` | Conducir una auditoría de procesos con un cliente |
+| `publicar-clase` | Preparar y verificar una clase en una academia |
+| `diapositivas-clase` | Transformar una clase en diapositivas didácticas |
+| `ficha-paper` | Explicar un artículo científico con sus límites |
+| `newsletter-voz` | Redactar boletín con la voz propia del remitente |
+| `ficha-local` | Unificar los datos públicos de un negocio local |
+| `forja-reel` | Diseñar un procedimiento propio para editar vídeos verticales |
+| `ganchos-y-ctas` | Probar aperturas y llamadas a la acción |
+| `marketing-ai-presenter-lipsync` | Montar una presentación con voz e imagen autorizadas |
+| `marketing-blog-geo` | Escribir una guía de blog útil para búsqueda y respuestas de IA |
+| `marketing-reel-studio` | Producir un vídeo vertical corto |
+| `marketing-video-publish` | Programar y comprobar un vídeo de marketing |
+| `marketing-video-studio` | Crear un vídeo explicativo largo |
+| `me-recomienda-la-ia` | Medir si asistentes de IA mencionan una marca |
+| `menciones` | Priorizar fuentes externas para ganar visibilidad |
+| `pagina-citable` | Crear una página que otros puedan citar |
+| `pide-resenas` | Solicitar opiniones auténticas tras un servicio |
+| `reel-avatar-heygen` | Preparar un reel con avatar en HeyGen |
+| `editar-reel-comercial` | Editar una demostración comercial vertical |
+| `revision-leads` | Ordenar oportunidades comerciales y próximos pasos |
+| `security-audit` | Revisar de forma defensiva la configuración de seguridad de un proyecto propio |
+| `podcast-comparativo` | Preparar un episodio que compare un archivo histórico con la actualidad |
+| `tablero-decisiones` | Convertir acuerdos dispersos en un tablero |
+| `tool-ghl` | Revisar un recorrido de ventas en GoHighLevel |
+| `tool-meet-summary` | Preparar acta y seguimiento desde una reunión |
+| `tool-notebooklm` | Organizar un cuaderno de NotebookLM con fuentes verificables |
+| `tool-url-publica` | Preparar una URL para compartir un entregable |
+| `tool-whatsapp-ingest` | Resumir conversaciones de WhatsApp autorizadas |
+| `video-codigo` | Crear animaciones educativas con código |
+| `canon-identidad` | Definir y verificar la identidad del autor |
+| `seo-blog-academia` | Optimizar el blog público de una academia |
+| `seo-lecciones` | Optimizar la ficha de una lección |
+| `social-leccion` | Adaptar una clase para redes |
+| `wordpress-academia` | Crear un bloque para WordPress de una academia |
+| `link-checker` | Comprobar los enlaces de un sitio propio |
+| `linkedin-post-writer` | Convertir experiencia propia en una publicación de LinkedIn |
+| `pdf-to-sql` | Transformar tablas de PDF en datos para SQL |
+| `woocommerce-attribute-updater` | Actualizar atributos de productos en WooCommerce |
+| `forja-consultor` | Crear una calculadora de captación o un consultor interactivo para una empresa |
 
 ### Plugins Anthropic (instalación vía marketplace)
 

@@ -24,7 +24,7 @@ semana listo.
 
 ## 1. Mira si ya hay algo que lo haga
 
-El sistema trae **18 skills instaladas** y **20 más disponibles** que puedes añadir
+El sistema trae **20 skills instaladas** y **74 más disponibles** que puedes añadir
 cuando las necesites. Antes de ponerte a explicar nada desde cero, pregunta:
 
 ```

@@ -46,12 +46,12 @@ Las versiones publicadas hasta agosto de 2026 guardaban las habilidades en carpe
 ## Por dónde empezar
 
 - **[Curso de cinco días](curso/README.md)**: sesiones de 20 a 30 minutos, cada una con un resultado tuyo al terminar. También tienes una [chuleta de comandos](curso/chuleta.md).
-- **Manual de usuario**: en [PDF](docs/Manual-de-usuario-Codigo-AdrIA-OS.pdf) o en [HTML con buscador](docs/manual-usuario-codigo-adria-os.html) para abrirlo en tu ordenador. Las páginas 5 y 6 enseñan habilidades del entorno propio de Ricardo Hoyos que **no** vienen aquí.
+- **Manual de usuario**: en [PDF](docs/Manual-de-usuario-Codigo-AdrIA-OS.pdf) o en [HTML con buscador](docs/manual-usuario-codigo-adria-os.html) para abrirlo en tu ordenador. El PDF describe la edición anterior. El HTML y el [catálogo ampliado](docs/habilidades-practicas.md) incluyen las nuevas adaptaciones.
 - **`/aprende`**: el recorrido guiado, dentro de Claude Code.
 
 ## Qué incluye
 
-### 18 habilidades instaladas
+### 20 habilidades instaladas
 
 | Habilidad | Para qué sirve |
 |---|---|
@@ -73,8 +73,10 @@ Las versiones publicadas hasta agosto de 2026 guardaban las habilidades en carpe
 | `tool-humanizer` | Quitar de un texto lo que suena a IA |
 | `tool-output-verifier` | Comprobar un resultado antes de darlo por bueno |
 | `tool-firecrawl-scraper` | Leer páginas web con Firecrawl |
+| `lead-research-brief` | Conocer a un cliente nuevo y preparar una reunión comercial con fuentes |
+| `nuevo-proyecto` | Abrir un proyecto interno o dentro de un cliente |
 
-### 20 más en la biblioteca
+### 74 más en la biblioteca
 
 Están en [`skills-library/`](skills-library/) y no consumen contexto hasta que las instalas.
 
@@ -84,6 +86,7 @@ Están en [`skills-library/`](skills-library/) y no consumen contexto hasta que 
 | Estrategia (6) | `metodo-ias`, `seis-sombreros`, `cognito`, `strategy-web-research`, `strategy-investigacion-profunda`, `strategy-stack-recommender` |
 | Herramientas (7) | `arnes`, `tool-zoom-summary`, `tool-seguridad-ia`, `tool-quality-gate`, `tool-transcribe-social`, `tool-web-legal-audit`, `tool-web-security-audit` |
 | Automatización (2) | `automation-n8n-to-claude`, `automation-n8n-builder` |
+| Práctica (54) | [Comercio, operaciones, ventas y contenidos](docs/habilidades-practicas.md) |
 | Visualización (1) | `tool-visual-explainer` |
 
 ```bash
