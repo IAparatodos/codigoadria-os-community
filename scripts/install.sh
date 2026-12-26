@@ -724,7 +724,7 @@ register_session_start_hook() {
 
     node <<NODE_EOF
 const fs = require('fs');
-const settingsPath = '$settings';
+const settingsPath = '$(_win_path "$settings")';
 try {
   const s = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
   if (!s.hooks) s.hooks = {};
