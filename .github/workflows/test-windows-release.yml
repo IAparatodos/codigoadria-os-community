@@ -25,9 +25,11 @@ jobs:
           cd ~/AgenciaLaura
           curl -fsSL https://github.com/IAparatodos/codigoadria-os-community/releases/download/v2026.12.26/codigo-adria-os-2026.12.26.zip -o os.zip
           echo 'de0d581c6c593d626e50cef61a8f0dabdcdf2afe7b7a2340daa70e0161516492  os.zip' | sha256sum -c
-          unzip -q os.zip
+          python -m zipfile -e os.zip .
           cd codigoadria-os-community
-          test -f CLAUDE.md && test -d scripts && test -d curso
+          test -f CLAUDE.md
+          test -d scripts
+          test -d curso
           pwd
           cygpath -m "$PWD"
           bash scripts/install.sh
