@@ -1,4 +1,4 @@
-name: Windows release smoke test
+name: Windows candidate path fix test
 on:
   push:
     branches: [codex/windows-release-20261226]
@@ -18,7 +18,7 @@ jobs:
           uname -s
           git --version
           node --version
-          py -3 --version || echo 'py launcher unavailable'
+          py -3 --version
           python --version
           test ! -e ~/.claude
           mkdir ~/AgenciaLaura
@@ -32,6 +32,16 @@ jobs:
           test -d curso
           pwd
           cygpath -m "$PWD"
+          # Candidate only. This modifies the disposable extracted copy on the runner.
+          python - <<'PY'
+          from pathlib import Path
+          installer = Path("scripts/install.sh")
+          text = installer.read_text(encoding="utf-8")
+          old = "const settingsPath = '$settings';"
+          new = """const settingsPath = '$(_win_path "$settings")';"""
+          assert text.count(old)==1
+          installer.write_bytes(text.replace(old,new).encode("utf-8"))
+          PY
           bash scripts/install.sh
           cp ~/.claude/skills/_install-state.json ~/first.json
       - name: Resume in fresh shell
