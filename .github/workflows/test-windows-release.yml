@@ -1,0 +1,69 @@
+name: Windows release smoke test
+on:
+  push:
+    branches: [codex/windows-release-20261226]
+permissions:
+  contents: read
+jobs:
+  zip:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install public ZIP
+        run: |
+          set -euo pipefail
+          uname -s
+          git --version
+          node --version
+          py -3 --version || echo 'py launcher unavailable'
+          python --version
+          test ! -e ~/.claude
+          mkdir ~/AgenciaLaura
+          cd ~/AgenciaLaura
+          curl -fsSL https://github.com/IAparatodos/codigoadria-os-community/releases/download/v2026.12.26/codigo-adria-os-2026.12.26.zip -o os.zip
+          echo 'de0d581c6c593d626e50cef61a8f0dabdcdf2afe7b7a2340daa70e0161516492  os.zip' | sha256sum -c
+          unzip -q os.zip
+          cd codigoadria-os-community
+          test -f CLAUDE.md && test -d scripts && test -d curso
+          pwd
+          cygpath -m "$PWD"
+          bash scripts/install.sh
+          cp ~/.claude/skills/_install-state.json ~/first.json
+      - name: Resume in fresh shell
+        run: |
+          set -euo pipefail
+          cd ~/AgenciaLaura/codigoadria-os-community
+          bash scripts/install.sh --resume
+          bash ~/.claude/skills/_install-gate.sh | tee ~/gate.json
+      - name: Check state, path, Python and SessionStart
+        run: |
+          set -euo pipefail
+          cd ~/AgenciaLaura/codigoadria-os-community
+          python - <<'PY'
+          import json, pathlib, subprocess
+          home = pathlib.Path.home()
+          def read(name):
+              return json.loads((home/name).read_text(encoding="utf-8"))
+          before = read("first.json")
+          after = read(".claude/skills/_install-state.json")
+          for state in [before, after]:
+              phases = state["phases"]
+              print(state["repoPath"], phases["prereqs"]["checks"])
+              repo = subprocess.check_output(["cygpath","-m",state["repoPath"]], text=True).strip()
+              assert pathlib.Path(repo).samefile(pathlib.Path.cwd())
+              assert set(state["completedPhases"]) == {"prereqs","sinapsis-engine"}
+              assert {k for k,v in phases.items() if v["required"] and v["status"]=="pending"} == {"context-files","operator-state","welcome-completed"}
+              for k in state["completedPhases"]:
+                  assert phases[k]["status"] == "done"
+              cmd = phases["prereqs"]["checks"]["python"]
+              subprocess.run(cmd.split()+["-c","import sys; print(sys.version); assert sys.version_info >= (3,9)"], check=True)
+          assert before["startedAt"] == after["startedAt"]
+          hooks = read(".claude/settings.json")["hooks"]["SessionStart"]
+          assert json.dumps(hooks).count("_install-gate.sh")==1
+          gate = read("gate.json")["hookSpecificOutput"]
+          assert gate["hookEventName"]=="SessionStart" and "2/5 done" in gate["additionalContext"] and "/install --resume" in gate["additionalContext"]
+          print("PASS")
+          PY
